@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Nichts geht in eine Sicherung oder beim Geraetewechsel mit. Bis 2.0.x war nur
+  der DataStore (jwt_token, device_id, Zertifikate) und sharedpref gesperrt;
+  root, database und der Rest von file gingen mit. Die App haelt nichts, was
+  ein neues Telefon braucht: sie wird dort ohnehin neu gekoppelt, und der
+  private Geraeteschluessel liegt non-exportable im AndroidKeyStore.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>

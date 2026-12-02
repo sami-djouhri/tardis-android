@@ -1,0 +1,39 @@
+# Abhaengigkeits-Ueberwachung fuer den oeffentlichen Snapshot.
+#
+# Monatlich statt woechentlich und mit kleinem Limit: sicherheitsrelevante
+# Updates schickt Dependabot ohnehin sofort, unabhaengig vom Zeitplan. Reine
+# Versions-PRs sollen sich nicht schneller stapeln, als sie jemand durchsieht.
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    groups:
+      android-werkzeugkette:
+        patterns:
+          # Katalog-Schluessel: so benennt Dependabot einen Eintrag, der
+          # mehrere Bibliotheken versorgt.
+          - "kotlin"
+          - "ksp"
+          - "agp"
+          - "hilt"
+          - "hiltNavigationCompose"
+          # Volle Koordinaten: so benennt es einen Eintrag mit genau einer.
+          - "org.jetbrains.kotlin*"
+          - "com.google.devtools.ksp*"
+          - "com.android.*"
+          - "androidx.compose:*"
+          - "com.google.dagger:*"
+          - "androidx.hilt:*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
