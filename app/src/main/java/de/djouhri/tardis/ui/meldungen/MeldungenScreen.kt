@@ -289,6 +289,7 @@ private fun MeldungKarte(
                                     Ziel.Alarme -> "Alarme ansehen"
                                     Ziel.Freigaben -> "Zu den Freigaben"
                                     Ziel.Owner -> "Wartet auf dich"
+                                    Ziel.Einstellungen -> "Zu den Geräten"
                                     Ziel.Meldungen -> ""
                                 },
                             )

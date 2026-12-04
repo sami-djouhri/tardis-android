@@ -14,8 +14,6 @@ import de.djouhri.tardis.data.model.tardis.LabErgebnis
 import de.djouhri.tardis.data.model.tardis.LogsResponse
 import de.djouhri.tardis.data.model.tardis.ReliabilityResponse
 import de.djouhri.tardis.data.model.tardis.WirteResponse
-import de.djouhri.tardis.data.model.tardis.TopoZeitpunkt
-import de.djouhri.tardis.data.model.tardis.TopologieResponse
 import de.djouhri.tardis.data.model.tardis.ServiceActionResult
 import de.djouhri.tardis.data.model.tardis.ServiceSummary
 import de.djouhri.tardis.data.model.tardis.WartungErgebnis
@@ -70,14 +68,6 @@ interface OpsApi {
     /** CPU, Speicher, Platte und Load aller Wirte mit Verlauf; `fenster` 60, 360 oder 1440 Minuten. */
     @GET("v1/ops/wirte")
     suspend fun wirte(@Query("fenster") fenster: Int = 60): WirteResponse
-
-    /** Wirte, Dienste und Verbindungen fuer die Karte (verschlankt aus Tardis /api/topology/graph). */
-    @GET("v1/ops/topologie")
-    suspend fun topologie(): TopologieResponse
-
-    /** Dienststand vor 1 h oder 1 Tag (`vor` = 1h | 1d), gerechnet von mobile-api. */
-    @GET("v1/ops/topologie/zeitpunkt")
-    suspend fun topologieZeitpunkt(@Query("vor") vor: String): TopoZeitpunkt
 
     /** Dienste des Weckers und das AD-Lab. */
     @GET("v1/ops/abruf")

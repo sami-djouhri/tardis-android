@@ -32,6 +32,8 @@ class MeldungenLogikTest {
     fun fremdesUndUnbekanntesIstKeinZiel() {
         assertNull(MeldungenLogik.ziel("https://192.0.2.10/#overview/A-7K2Q"))
         assertNull(MeldungenLogik.ziel("tardis://einstellungen/entkoppeln"))
+        // Die Seite selbst ist ein Ziel (Meldung „Neues Geraet gekoppelt").
+        assertEquals(MeldungenLogik.Ziel.Einstellungen, MeldungenLogik.ziel("tardis://einstellungen"))
         assertNull(MeldungenLogik.ziel(""))
         assertNull(MeldungenLogik.ziel(null))
     }

@@ -19,7 +19,6 @@ import de.djouhri.tardis.data.model.tardis.HostsResponse
 import de.djouhri.tardis.data.model.tardis.LabErgebnis
 import de.djouhri.tardis.data.model.tardis.LogsResponse
 import de.djouhri.tardis.data.model.tardis.ReliabilityResponse
-import de.djouhri.tardis.data.model.tardis.TopologieResponse
 import de.djouhri.tardis.data.model.tardis.ServiceActionResult
 import de.djouhri.tardis.data.model.tardis.ServiceSummary
 import de.djouhri.tardis.data.model.tardis.WartungErgebnis
@@ -70,10 +69,6 @@ class OpsRepositoryTest {
         override suspend fun abruf(): AbrufResponse = AbrufResponse()
 
         override suspend fun reliability(fenster: Int): ReliabilityResponse = ReliabilityResponse(fensterMinuten = fenster)
-
-        override suspend fun topologie(): TopologieResponse = TopologieResponse()
-
-        override suspend fun topologieZeitpunkt(vor: String) = de.djouhri.tardis.data.model.tardis.TopoZeitpunkt(vor = vor)
 
         override suspend fun wirte(fenster: Int): WirteResponse = WirteResponse(fensterMinuten = fenster)
 

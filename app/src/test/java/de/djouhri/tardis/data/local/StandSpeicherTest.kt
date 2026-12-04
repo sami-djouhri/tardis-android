@@ -7,6 +7,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
+import retrofit2.HttpException
+import retrofit2.Response
 import java.io.IOException
 
 class StandSpeicherTest {
@@ -15,12 +19,38 @@ class StandSpeicherTest {
         val inhalt = mutableMapOf<String, String>()
         override fun lesen(schluessel: String) = inhalt[schluessel]
         override fun schreiben(schluessel: String, inhalt: String) { this.inhalt[schluessel] = inhalt }
+        override fun leeren() { inhalt.clear() }
     }
 
     private val hosts = HostsResponse(listOf(HostRollup(name = "edge", erreichbar = true, gesamt = 3)))
     private var jetzt = 1_000L
     private val ablage = MerkAblage()
     private val speicher = StandSpeicher(ablage) { jetzt }
+
+    private fun abgewiesen() = HttpException(
+        Response.error<Any>(401, "{\"detail\":\"token widerrufen\"}".toResponseBody("application/json".toMediaType())),
+    )
+
+    @Test
+    fun `abgewiesen zeigt keinen alten stand und loescht ihn`() = runTest {
+        speicher.mitSpeicher("hosts", HostsResponse.serializer()) { hosts }
+        val r = speicher.mitSpeicher("hosts", HostsResponse.serializer()) { throw abgewiesen() }
+        assertTrue(r.isFailure)
+        assertNull(speicher.ausSpeicher.value)
+        assertTrue(ablage.inhalt.isEmpty())
+        // Auch danach, ohne Netz, kommt nichts mehr aus dem Speicher.
+        val danach = speicher.mitSpeicher("hosts", HostsResponse.serializer()) { throw IOException("weg") }
+        assertTrue(danach.exceptionOrNull() is IOException)
+    }
+
+    @Test
+    fun `andere http-fehler bleiben ein funkloch mit altem stand`() = runTest {
+        speicher.mitSpeicher("hosts", HostsResponse.serializer()) { hosts }
+        val r = speicher.mitSpeicher("hosts", HostsResponse.serializer()) {
+            throw HttpException(Response.error<Any>(502, "".toResponseBody(null)))
+        }.getOrThrow()
+        assertEquals(hosts, r.daten)
+    }
 
     @Test
     fun `frisch kommt live und wird behalten`() = runTest {

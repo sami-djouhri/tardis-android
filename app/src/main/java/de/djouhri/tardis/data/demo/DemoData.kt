@@ -35,11 +35,6 @@ import de.djouhri.tardis.data.model.tardis.SystemMetrik
 import de.djouhri.tardis.data.model.tardis.VerlaufPunkt
 import de.djouhri.tardis.data.model.tardis.VerlaufReihe
 import de.djouhri.tardis.data.model.tardis.Vorfall
-import de.djouhri.tardis.data.model.tardis.TopoDienst
-import de.djouhri.tardis.data.model.tardis.TopoVerbindung
-import de.djouhri.tardis.data.model.tardis.TopoWirt
-import de.djouhri.tardis.data.model.tardis.TopoZeitpunkt
-import de.djouhri.tardis.data.model.tardis.TopologieResponse
 import de.djouhri.tardis.data.model.tardis.WirtMessung
 import de.djouhri.tardis.data.model.tardis.WirtVerlauf
 import de.djouhri.tardis.data.model.tardis.WirteResponse
@@ -261,60 +256,6 @@ object DemoData {
             ),
         )
     }
-
-    // Ein grosser Wirt mit Gruppen, zwei kleine, zwei ohne Dienste; je ein
-    // Dienst in jedem der vier Zustaende und ein paar Abhaengigkeiten.
-    val topologie: TopologieResponse = run {
-        val gross = (1..24).map { i ->
-            TopoDienst(
-                "app-$i", "app-$i", "app-node",
-                gruppe = if (i <= 12) "Apps" else "Wissen",
-                zustand = when (i) { 5 -> "aus"; 9 -> "unbekannt"; 15, 16 -> "bewusst_aus"; else -> "laeuft" },
-                container = "app-$i",
-            )
-        }
-        val klein = listOf(
-            TopoDienst("edge-proxy", "edge-proxy", "edge", zustand = "laeuft"),
-            TopoDienst("status-page", "status-page", "edge", zustand = "laeuft"),
-            TopoDienst("llm", "llm", "compute", zustand = "laeuft"),
-        )
-        TopologieResponse(
-            stand = "2026-10-31T12:00:00Z",
-            wirte = listOf(
-                TopoWirt("app-node", dienste = 24, online = true, cpu = 23.0, ram = 61.0),
-                TopoWirt("edge", dienste = 2, online = true, cpu = 4.0, ram = 38.0),
-                TopoWirt("compute", dienste = 1, online = true),
-                TopoWirt("internet"),
-                TopoWirt("storage-box", online = false),
-            ),
-            dienste = gross + klein,
-            verbindungen = listOf(
-                TopoVerbindung("app-1", "app-2", "depends"),
-                TopoVerbindung("app-1", "llm", "depends"),
-                TopoVerbindung("app-5", "app-13", "depends"),
-                TopoVerbindung("edge", "internet", "public"),
-                TopoVerbindung("app-node", "storage-box", "backup"),
-            ),
-            gesundheit = 82,
-        )
-    }
-
-    /** Vor einer Stunde lief app-5 noch, app-3 war ungesund; compute ohne Laufdaten. */
-    fun topologieZeitpunkt(vor: String) = TopoZeitpunkt(
-        vor = vor,
-        zustaende = topologie.dienste.associate { d ->
-            d.id to when {
-                d.wirt == "compute" -> "unbekannt"
-                d.id == "app-5" -> "lief"
-                d.id == "app-3" -> "ungesund"
-                d.id == "app-7" && vor == "1d" -> "fehlte"
-                d.zustand == "laeuft" -> "lief"
-                else -> "lief_nicht"
-            }
-        },
-        wirte = mapOf("app-node" to "erreichbar", "edge" to "erreichbar", "compute" to "erreichbar", "storage-box" to "nicht_erreichbar"),
-        ohneLaufdaten = listOf("compute"),
-    )
 
     val abruf = AbrufResponse(
         wecker = Wecker(

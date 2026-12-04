@@ -89,6 +89,11 @@ class WidgetSpeicher @Inject constructor(
         schreiben(lesen().copy(zuletztFehler = true))
     }
 
+    suspend fun leeren() {
+        prefs.edit().remove(SCHLUESSEL).apply()
+        runCatching { neuZeichnen() }
+    }
+
     private companion object {
         const val SCHLUESSEL = "stand"
     }

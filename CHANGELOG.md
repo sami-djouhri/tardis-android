@@ -1,5 +1,40 @@
 # Changelog
 
+## Leiste nach Nutzung (2026-12-04, 2.0.47)
+
+Die untere Leiste zeigt jetzt Start, Freigaben, Dienste, Alarme und Mehr.
+Freigaben wurden am häufigsten geöffnet und hatten bisher nur ein Symbol im
+Kopf. Die wartende Zahl steht jetzt am Eintrag. Auf Abruf und Eingang liegen
+mit Wirten, Sicherung, Wartet auf dich, Verfügbarkeit und Einstellungen unter
+„Mehr“.
+
+Die Topologie-Karte in der App ist weg. Die Kachel auf der Startseite und der
+Eintrag unter „Mehr“ öffnen die Topologie im Tardis-Web.
+
+## Verbindung wieder da (2026-12-04, 2.0.46)
+
+Seit 2.0.45 meldete die App „Sichere Verbindung zum Gateway gescheitert“. Der
+Schlüssel auf dem Telefon durfte die Art Unterschrift nicht leisten, die der
+verschlüsselte Verbindungsaufbau verlangt. Neue Kopplungen erzeugen einen
+passenden Schlüssel. Ein Telefon mit älterer Kopplung spricht wieder wie bis
+2.0.44 über das VPN; nach einer neuen Kopplung geht der Verkehr verschlüsselt
+mit Gerätezertifikat.
+
+## Sicherer gekoppelt (2026-12-02, 2.0.45)
+
+Die App spricht nach der Kopplung nur noch verschlüsselt mit Gerätezertifikat
+mit dem Gateway. Der Schlüssel dazu verlässt das Telefon nie. Bisher lief der
+Verkehr auch nach der Kopplung unverschlüsselt im VPN, das Zertifikat lag
+ungenutzt auf dem Telefon.
+
+Lehnt das Gateway das Telefon ab (Kopplung abgelaufen oder widerrufen), löscht
+die App den gespeicherten Stand und leert das Widget. Es erscheint nur noch das
+Band „Sitzung abgelaufen“, nicht mehr zusätzlich „Ohne Verbindung“, und die App
+fragt nicht weiter jede Minute an. Entkoppeln räumt den Stand ebenfalls weg.
+
+Die Meldung „Neues Gerät an Tardis gekoppelt“ führt beim Antippen in die
+Einstellungen zur Geräteliste.
+
 ## Vorwarnung vor Ablauf der Kopplung (2026-11-30, 2.0.44)
 
 Die Kopplung gilt 30 Tage. Fünf Tage vorher zeigt die App oben ein Band

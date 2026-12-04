@@ -23,7 +23,14 @@
   ausschliesslich Debug-Artefakte verteilt wurden: 98 MB, debuggable, ohne R8.
   Die enge Ausnahme ist die schwaechere Regel und trotzdem der bessere Zustand.
 
-  Zieht das Gateway auf TLS um, gehoert dieser Block ersatzlos raus.
+  Seit 2.0.45 (2026-12-02) laeuft nur noch das KOPPELN hier: danach geht der
+  Datenverkehr ueber die mTLS-Lane https://192.0.2.10:8443 (security/GatewayZiel.kt).
+  Fuer die Kopplung selbst bleibt die Ausnahme noetig: vorher hat das Geraet
+  weder Zertifikat noch CA, und der Edge schickt nur sein eigenes Zertifikat,
+  ein TLS-Handschlag liesse sich also nicht pruefen. Ueber die Leitung gehen
+  dabei CSR, Nonce, die CA (gegen den QR-Fingerabdruck geprueft) und ein Token,
+  das ohne den Keystore-Schluessel nichts oeffnet, sobald das Gateway mTLS
+  verlangt.
 -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">

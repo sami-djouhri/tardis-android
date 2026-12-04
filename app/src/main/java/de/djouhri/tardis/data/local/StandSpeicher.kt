@@ -11,6 +11,7 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
+import retrofit2.HttpException
 import java.io.File
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -24,6 +25,9 @@ import javax.inject.Singleton
 interface StandAblage {
     fun lesen(schluessel: String): String?
     fun schreiben(schluessel: String, inhalt: String)
+
+    /** Alles weg: Kopplung abgelaufen, widerrufen oder entkoppelt. */
+    fun leeren() = Unit
 }
 
 /** Ablage, die nichts behaelt: Tests und der Fall, dass der Keystore streikt. */
@@ -65,6 +69,10 @@ class KeystoreAblage(context: Context) : StandAblage {
         cipher.init(Cipher.DECRYPT_MODE, schluessel(), GCMParameterSpec(128, roh, 0, IV_LAENGE))
         String(cipher.doFinal(roh, IV_LAENGE, roh.size - IV_LAENGE), Charsets.UTF_8)
     }.getOrNull()
+
+    override fun leeren() {
+        ordner.listFiles()?.forEach { it.delete() }
+    }
 
     override fun schreiben(schluessel: String, inhalt: String) {
         runCatching {
@@ -134,12 +142,31 @@ class StandSpeicher(
             }
             return Result.success(Stand(daten))
         }
-        val alt = letzter(schluessel, serializer) ?: return Result.failure(frisch.exceptionOrNull()!!)
+        val fehler = frisch.exceptionOrNull()!!
+        // Eine 401 ist kein Funkloch: das Gateway antwortet und lehnt dieses
+        // Geraet ab (abgelaufen oder widerrufen). Dann gibt es keinen alten
+        // Stand mehr, auch keinen verschluesselten auf dem Geraet. Bis 2.0.44
+        // zeigte ein widerrufenes, verlorenes Telefon Wirte, Alarme und
+        // Sicherungen unbegrenzt weiter, unter dem Band „Ohne Verbindung".
+        if (abgewiesen(fehler)) {
+            leeren()
+            return Result.failure(fehler)
+        }
+        val alt = letzter(schluessel, serializer) ?: return Result.failure(fehler)
         _ausSpeicher.value = alt.zeit
         return Result.success(Stand(alt.daten, alt.zeit))
     }
 
+    /** Loescht jeden gespeicherten Stand und nimmt das Band weg. */
+    fun leeren() {
+        runCatching { ablage.leeren() }
+        _ausSpeicher.value = null
+    }
+
     companion object {
+        /** Das Gateway hat geantwortet und dieses Geraet abgewiesen. */
+        fun abgewiesen(fehler: Throwable): Boolean = (fehler as? HttpException)?.code() == 401
+
         /** Fuer Tests und Vorschauen: behaelt nichts. */
         val OHNE: StandSpeicher get() = StandSpeicher(KeineAblage)
 

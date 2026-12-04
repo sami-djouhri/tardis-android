@@ -14,6 +14,7 @@ import javax.inject.Singleton
 @Singleton
 class SessionState @Inject constructor(
     settingsStore: SettingsStore,
+    private val deviceKeystore: DeviceKeystore,
     @ApplicationScope scope: CoroutineScope,
 ) {
     @Volatile
@@ -39,6 +40,10 @@ class SessionState @Inject constructor(
     @Volatile
     private var gatewayOverride: String? = null
 
+    // Taugt der Geraeteschluessel fuer mTLS? Einmal gelesen, neu nach Kopplung.
+    @Volatile
+    private var schluesselTaugt: Boolean? = null
+
     private val _sessionExpired = MutableStateFlow(false)
 
     /** Wird true, sobald das Gateway ein gueltiges Token mit 401 abweist. */
@@ -52,9 +57,20 @@ class SessionState @Inject constructor(
         scope.launch { settingsStore.caCertPem.collect { caCertPem = it } }
     }
 
-    /** Aktive Gateway-Basis-URL: QR-Override > persistiert > eingebauter Platzhalter. */
-    fun gatewayBaseUrl(): String =
-        gatewayOverride ?: storedGatewayUrl ?: BuildConfig.GATEWAY_URL
+    /**
+     * Aktive Gateway-Basis-URL: QR-Override (nur waehrend der Kopplung) >
+     * persistiert > eingebauter Platzhalter. Mit Zertifikat wird die
+     * Klartext-Lane des Tunnels zur mTLS-Lane ([GatewayZiel]), sofern der
+     * Schluessel den Handschlag kann (Kopplungen vor 2.0.46 koennen es nicht).
+     */
+    fun gatewayBaseUrl(): String = gatewayOverride ?: GatewayZiel.datenZiel(
+        storedGatewayUrl ?: BuildConfig.GATEWAY_URL,
+        hatZertifikat = clientCertPem != null && caCertPem != null && mtlsSchluessel(),
+    )
+
+    /** false: gekoppelt, aber der Schluessel kann kein mTLS, neu koppeln hilft. */
+    fun mtlsSchluessel(): Boolean =
+        schluesselTaugt ?: deviceKeystore.taugtFuerTls().also { schluesselTaugt = it }
 
     /** Setzt das Gateway aus dem gescannten QR fuer die Dauer des Pairings. */
     fun overrideGateway(url: String?) {
@@ -78,6 +94,7 @@ class SessionState @Inject constructor(
         token = jwt
         clientCertPem = clientCert
         caCertPem = caCert
+        schluesselTaugt = null
         if (!fingerprint.isNullOrBlank()) caFingerprint = fingerprint
         if (!gatewayUrl.isNullOrBlank()) storedGatewayUrl = gatewayUrl
         gatewayOverride = null
@@ -89,6 +106,7 @@ class SessionState @Inject constructor(
         clientCertPem = null
         caCertPem = null
         caFingerprint = null
+        schluesselTaugt = null
         storedGatewayUrl = null
         gatewayOverride = null
         clearUnauthorized()

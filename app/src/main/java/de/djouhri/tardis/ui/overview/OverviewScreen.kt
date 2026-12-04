@@ -258,8 +258,8 @@ fun OverviewScreen(
     onAlarmeNeu: () -> Unit = {},
     /** Unterseite Verfuegbarkeit (wie die Web-Flaeche Reliability, seit 2.0.14). */
     onOpenVerfuegbarkeit: () -> Unit = {},
-    /** Unterseite Topologie (zoombare Karte, seit 2.0.16). */
-    onOpenTopologie: () -> Unit = {},
+    /** Topologie im Browser (seit 2.0.47; null im öffentlichen Bau ohne Adresse). */
+    onOpenTopologie: (() -> Unit)? = null,
     /** Unterseite Wirte (alle Wirte mit Verlauf, seit 2.0.17). */
     onOpenWirte: () -> Unit = {},
     /** Unterseite Sicherung (2.0.25). */
@@ -335,7 +335,7 @@ fun OverviewScreen(
                     // sie sollen nicht wie zwei weitere Befundkarten aussehen.
                     Row(horizontalArrangement = Arrangement.spacedBy(Abstand.zwischenKarten)) {
                         SprungKarte("Verfügbarkeit", "Laufzeit, Vorfälle", onOpenVerfuegbarkeit, Modifier.weight(1f))
-                        SprungKarte("Topologie", "Wirte und Wege", onOpenTopologie, Modifier.weight(1f))
+                        onOpenTopologie?.let { SprungKarte("Topologie", "im Browser", it, Modifier.weight(1f)) }
                     }
                 }
             }

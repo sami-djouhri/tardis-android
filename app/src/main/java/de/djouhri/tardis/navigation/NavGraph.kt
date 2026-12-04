@@ -2,13 +2,11 @@ package de.djouhri.tardis.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Badge
@@ -56,6 +54,7 @@ import de.djouhri.tardis.ui.owner.OwnerScreen
 import de.djouhri.tardis.ui.sprache.SprachBlatt
 import de.djouhri.tardis.data.local.StandSpeicher
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -73,7 +72,9 @@ import kotlinx.coroutines.delay
 import de.djouhri.tardis.ui.overview.OverviewScreen
 import de.djouhri.tardis.ui.reliability.ReliabilityScreen
 import de.djouhri.tardis.ui.wirte.WirteScreen
-import de.djouhri.tardis.ui.topologie.TopologieScreen
+import de.djouhri.tardis.ui.mehr.MehrScreen
+import de.djouhri.tardis.ui.mehr.WebAdresseViewModel
+import androidx.compose.ui.platform.LocalUriHandler
 import de.djouhri.tardis.ui.services.ServiceDetailScreen
 import de.djouhri.tardis.ui.services.ServicesScreen
 import de.djouhri.tardis.ui.settings.SettingsScreen
@@ -89,7 +90,7 @@ import kotlinx.serialization.Serializable
 @Serializable object InboxRoute
 @Serializable object SettingsRoute
 @Serializable object ReliabilityRoute
-@Serializable object TopologieRoute
+@Serializable object MehrRoute
 @Serializable object WirteRoute
 @Serializable object FreigabenRoute
 @Serializable object BackupsRoute
@@ -111,10 +112,10 @@ private data class TopLevelDest(
 
 private val topLevelDests = listOf(
     TopLevelDest("Start", OverviewRoute, Icons.Filled.Dashboard),
+    TopLevelDest("Freigaben", FreigabenRoute, Icons.Filled.VerifiedUser),
     TopLevelDest("Dienste", ServicesRoute, Icons.Filled.Storage),
     TopLevelDest("Alarme", AlarmeRoute, Icons.Filled.NotificationsActive),
-    TopLevelDest("Abruf", AbrufRoute, Icons.Filled.Bedtime),
-    TopLevelDest("Eingang", InboxRoute, Icons.Filled.Inbox),
+    TopLevelDest("Mehr", MehrRoute, Icons.Filled.MoreHoriz),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -142,10 +143,15 @@ fun TardisMainScreen(
     // Wartende Freigaben fuer den Zaehler oben rechts; derselbe Stand wie auf der Seite.
     val freigabenViewModel: FreigabenViewModel = hiltViewModel()
     val freigaben by freigabenViewModel.state.collectAsState()
+    // Abgewiesen (abgelaufen, widerrufen): nicht weiter jede Minute anklopfen.
+    // Bis 2.0.44 lief die Schleife weiter und sammelte 401 um 401 im Gateway-Log.
+    val abgewiesen by rememberUpdatedState(sessionExpired)
     LaunchedEffect(demoActive) {
         while (true) {
-            alarmeViewModel.load()
-            freigabenViewModel.load()
+            if (!abgewiesen) {
+                alarmeViewModel.load()
+                freigabenViewModel.load()
+            }
             delay(60_000)
         }
     }
@@ -170,8 +176,16 @@ fun TardisMainScreen(
             MeldungenLogik.Ziel.Freigaben -> navController.navigate(FreigabenRoute) { launchSingleTop = true }
             MeldungenLogik.Ziel.Meldungen -> navController.navigate(MeldungenRoute) { launchSingleTop = true }
             MeldungenLogik.Ziel.Owner -> navController.navigate(OwnerRoute) { launchSingleTop = true }
+            MeldungenLogik.Ziel.Einstellungen -> navController.navigate(SettingsRoute) { launchSingleTop = true }
         }
     }
+
+    // Alles, was auf eine Entscheidung wartet: Deploys, Befehle, Hausbus-Fragen.
+    val wartend = FreigabenLogik.zaehler(freigaben.antwort, freigaben.befehle, freigaben.hausbus)
+        .let { it.deploys + it.befehleOffen + it.hausbus }
+    val uri = LocalUriHandler.current
+    val webAdresse: WebAdresseViewModel = hiltViewModel()
+    val topologieImWeb by webAdresse.topologie.collectAsState()
 
     val isTopLevel = topLevelDests.any { dest ->
         currentDestination?.hierarchy?.any { it.hasRoute(dest.route::class) } == true
@@ -180,9 +194,9 @@ fun TardisMainScreen(
     val title = when {
         currentDestination?.hasRoute(SettingsRoute::class) == true -> "Einstellungen"
         currentDestination?.hasRoute(ReliabilityRoute::class) == true -> "Verfügbarkeit"
-        currentDestination?.hasRoute(TopologieRoute::class) == true -> "Topologie"
         currentDestination?.hasRoute(WirteRoute::class) == true -> "Wirte"
-        currentDestination?.hasRoute(FreigabenRoute::class) == true -> "Freigaben"
+        currentDestination?.hierarchy?.any { it.hasRoute(FreigabenRoute::class) } == true -> "Freigaben"
+        currentDestination?.hierarchy?.any { it.hasRoute(MehrRoute::class) } == true -> "Mehr"
         currentDestination?.hasRoute(BackupsRoute::class) == true -> "Sicherung"
         currentDestination?.hasRoute(OwnerRoute::class) == true -> "Wartet auf dich"
         currentDestination?.hasRoute(MeldungenRoute::class) == true -> "Meldungen"
@@ -226,27 +240,6 @@ fun TardisMainScreen(
                         }) {
                             Icon(Icons.Filled.Notifications, contentDescription = "Meldungen")
                         }
-                        // Alles, was auf eine Entscheidung wartet, wie der Zähler oben auf der
-                        // Seite: bis 2.0.38 zählte das Abzeichen nur Deploys, ein wartender
-                        // Befehl oder eine Hausbus-Frage blieb unsichtbar.
-                        val wartend = FreigabenLogik.zaehler(freigaben.antwort, freigaben.befehle, freigaben.hausbus)
-                            .let { it.deploys + it.befehleOffen + it.hausbus }
-                        IconButton(onClick = {
-                            navController.navigate(FreigabenRoute) { launchSingleTop = true }
-                        }) {
-                            if (wartend > 0) {
-                                BadgedBox(badge = { Badge { Text("$wartend") } }) {
-                                    Icon(Icons.Filled.VerifiedUser, contentDescription = "Freigaben, $wartend warten auf dich")
-                                }
-                            } else {
-                                Icon(Icons.Filled.VerifiedUser, contentDescription = "Freigaben")
-                            }
-                        }
-                        IconButton(onClick = {
-                            navController.navigate(SettingsRoute) { launchSingleTop = true }
-                        }) {
-                            Icon(Icons.Filled.Settings, contentDescription = "Einstellungen")
-                        }
                     }
                 },
             )
@@ -258,6 +251,7 @@ fun TardisMainScreen(
                         currentDestination?.hierarchy?.any { it.hasRoute(route::class) } == true
                     },
                     alarme = alarme,
+                    wartend = wartend,
                     onWahl = { route ->
                         navController.navigate(route) {
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -287,8 +281,10 @@ fun TardisMainScreen(
                 )
             }
             // Ein alter Stand ohne dieses Band saehe aus wie eine frische Messung.
+            // Bei Abweisung ist der Stand geloescht, und „Ohne Verbindung" waere
+            // falsch: die Verbindung steht, das Gateway lehnt nur ab.
             ausSpeicher?.let { zeit ->
-                if (!demoActive) {
+                if (!demoActive && !sessionExpired) {
                     TardisBanner(
                         text = "Ohne Verbindung. Gespeicherter Stand von ${de.djouhri.tardis.util.uhrzeitOderTag(zeit)}",
                         container = MaterialTheme.colorScheme.secondaryContainer,
@@ -347,7 +343,7 @@ fun TardisMainScreen(
                         },
                         onAlarmeNeu = { alarmeViewModel.load() },
                         onOpenVerfuegbarkeit = { navController.navigate(ReliabilityRoute) { launchSingleTop = true } },
-                        onOpenTopologie = { navController.navigate(TopologieRoute) { launchSingleTop = true } },
+                        onOpenTopologie = topologieImWeb?.let { u -> { runCatching { uri.openUri(u) }; Unit } },
                         onOpenWirte = { navController.navigate(WirteRoute) { launchSingleTop = true } },
                         onOpenBackups = { navController.navigate(BackupsRoute) { launchSingleTop = true } },
                         onOpenOwner = { navController.navigate(OwnerRoute) { launchSingleTop = true } },
@@ -383,10 +379,16 @@ fun TardisMainScreen(
                 composable<ReliabilityRoute> {
                     ReliabilityScreen()
                 }
-                composable<TopologieRoute> {
-                    TopologieScreen(
-                        onOpenDetail = { host, name -> navController.navigate(ServiceDetailRoute(host, name)) },
-                        onOpenWirte = { navController.navigate(WirteRoute) { launchSingleTop = true } },
+                composable<MehrRoute> {
+                    MehrScreen(
+                        topologie = topologieImWeb,
+                        onWirte = { navController.navigate(WirteRoute) { launchSingleTop = true } },
+                        onSicherung = { navController.navigate(BackupsRoute) { launchSingleTop = true } },
+                        onOwner = { navController.navigate(OwnerRoute) { launchSingleTop = true } },
+                        onVerfuegbarkeit = { navController.navigate(ReliabilityRoute) { launchSingleTop = true } },
+                        onAbruf = { navController.navigate(AbrufRoute) { launchSingleTop = true } },
+                        onEingang = { navController.navigate(InboxRoute) { launchSingleTop = true } },
+                        onEinstellungen = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
                     )
                 }
                 composable<WirteRoute> {
@@ -423,6 +425,7 @@ fun TardisMainScreen(
                             }
                             MeldungenLogik.Ziel.Freigaben -> navController.navigate(FreigabenRoute) { launchSingleTop = true }
                             MeldungenLogik.Ziel.Owner -> navController.navigate(OwnerRoute) { launchSingleTop = true }
+                            MeldungenLogik.Ziel.Einstellungen -> navController.navigate(SettingsRoute) { launchSingleTop = true }
                             MeldungenLogik.Ziel.Meldungen -> Unit
                         }
                     })
@@ -457,21 +460,31 @@ internal fun TardisLeiste(
     aktiv: (Any) -> Boolean,
     alarme: de.djouhri.tardis.ui.alarme.AlarmeUiState,
     onWahl: (Any) -> Unit,
+    /** Wartende Freigaben als Abzeichen am Eintrag Freigaben. */
+    wartend: Int = 0,
 ) {
     NavigationBar {
         topLevelDests.forEach { dest ->
             NavigationBarItem(
                 icon = {
-                    val zahl = if (dest.route == AlarmeRoute) alarme.anzahl ?: 0 else 0
+                    val zahl = when (dest.route) {
+                        AlarmeRoute -> alarme.anzahl ?: 0
+                        FreigabenRoute -> wartend
+                        else -> 0
+                    }
+                    val kritisch = dest.route == AlarmeRoute && alarme.kritisch > 0
                     if (zahl > 0) {
                         BadgedBox(badge = {
-                            val farbe = if (alarme.kritisch > 0) MaterialTheme.colorScheme.error
+                            val farbe = if (kritisch) MaterialTheme.colorScheme.error
                             else MaterialTheme.colorScheme.tertiary
                             Badge(
                                 containerColor = farbe,
-                                modifier = if (alarme.kritisch > 0) Modifier.glut(farbe, weite = 1.6f) else Modifier,
+                                modifier = if (kritisch) Modifier.glut(farbe, weite = 1.6f) else Modifier,
                             ) { Text(if (zahl > 99) "99+" else "$zahl") }
-                        }) { Icon(dest.icon, contentDescription = "${dest.label}, $zahl aktiv") }
+                        }) {
+                            val was = if (dest.route == FreigabenRoute) "warten auf dich" else "aktiv"
+                            Icon(dest.icon, contentDescription = "${dest.label}, $zahl $was")
+                        }
                     } else {
                         Icon(dest.icon, contentDescription = dest.label)
                     }

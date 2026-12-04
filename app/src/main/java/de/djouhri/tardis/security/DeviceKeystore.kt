@@ -11,6 +11,8 @@ import org.bouncycastle.pkcs.jcajce.JcaPKCS10CertificationRequestBuilder
 import java.io.ByteArrayOutputStream
 import java.io.OutputStream
 import java.io.StringWriter
+import android.security.keystore.KeyInfo
+import java.security.KeyFactory
 import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.security.PrivateKey
@@ -47,6 +49,19 @@ class DeviceKeystore @Inject constructor() {
     fun getPrivateKey(): PrivateKey? =
         runCatching { loadStore().getKey(ALIAS, null) as? PrivateKey }.getOrNull()
 
+    /**
+     * true, wenn der Schluessel fuer den mTLS-Handschlag taugt (DIGEST_NONE
+     * erlaubt). Schluessel aus Kopplungen vor 2.0.46 kennen nur SHA256; die
+     * Freigaben eines Keystore-Schluessels lassen sich nachtraeglich nicht
+     * aendern, erst eine neue Kopplung erzeugt einen tauglichen.
+     */
+    fun taugtFuerTls(): Boolean = runCatching {
+        val key = loadStore().getKey(ALIAS, null) as? PrivateKey ?: return false
+        val info = KeyFactory.getInstance(key.algorithm, ANDROID_KEYSTORE)
+            .getKeySpec(key, KeyInfo::class.java)
+        KeyProperties.DIGEST_NONE in info.digests
+    }.getOrDefault(false)
+
     /** Erzeugt ein frisches EC-P-256-Schluesselpaar im Keystore (idempotent: loescht alt). */
     fun generateKeyPair() {
         deleteKey()
@@ -59,7 +74,10 @@ class DeviceKeystore @Inject constructor() {
             KeyProperties.PURPOSE_SIGN or KeyProperties.PURPOSE_VERIFY,
         )
             .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
-            .setDigests(KeyProperties.DIGEST_SHA256)
+            // NONE fuer den TLS-Handschlag: Conscrypt hasht selbst und laesst den
+            // Keystore nur noch signieren (NONEwithECDSA). Ohne NONE scheitert
+            // jeder mTLS-Handschlag mit SSLException, SHA256 bleibt fuer den CSR.
+            .setDigests(KeyProperties.DIGEST_NONE, KeyProperties.DIGEST_SHA256)
             .build()
         generator.initialize(spec)
         generator.generateKeyPair()

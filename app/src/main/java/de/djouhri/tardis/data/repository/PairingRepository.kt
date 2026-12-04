@@ -3,6 +3,7 @@ package de.djouhri.tardis.data.repository
 import de.djouhri.tardis.data.api.PairingApi
 import de.djouhri.tardis.data.demo.DemoModeManager
 import de.djouhri.tardis.data.local.SettingsStore
+import de.djouhri.tardis.data.local.StandSpeicher
 import de.djouhri.tardis.data.model.tardis.Geraet
 import de.djouhri.tardis.data.model.tardis.PairRequest
 import de.djouhri.tardis.data.model.tardis.QrPayload
@@ -10,6 +11,7 @@ import de.djouhri.tardis.data.model.tardis.WiderrufResponse
 import de.djouhri.tardis.security.CertUtils
 import de.djouhri.tardis.security.DeviceKeystore
 import de.djouhri.tardis.security.SessionState
+import de.djouhri.tardis.widget.WidgetSpeicher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -23,6 +25,8 @@ class PairingRepository @Inject constructor(
     private val settingsStore: SettingsStore,
     private val sessionState: SessionState,
     private val demo: DemoModeManager,
+    private val standSpeicher: StandSpeicher,
+    private val widgetSpeicher: WidgetSpeicher,
 ) {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
@@ -136,6 +140,9 @@ class PairingRepository @Inject constructor(
         settingsStore.unpair()
         sessionState.clearSession()
         runCatching { deviceKeystore.deleteKey() }
+        // Bis 2.0.44 blieb der gespeicherte Stand nach dem Entkoppeln liegen.
+        standSpeicher.leeren()
+        widgetSpeicher.leeren()
         Unit
     }
 

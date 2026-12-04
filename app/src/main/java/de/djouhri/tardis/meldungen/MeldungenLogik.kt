@@ -20,6 +20,7 @@ object MeldungenLogik {
         data object Freigaben : Ziel
         data object Meldungen : Ziel
         data object Owner : Ziel
+        data object Einstellungen : Ziel
     }
 
     private val ALARM_ID = Regex("^A-[0-9A-Z]{4}$")
@@ -38,6 +39,10 @@ object MeldungenLogik {
             "freigaben" -> Ziel.Freigaben
             "meldungen" -> Ziel.Meldungen
             "owner" -> Ziel.Owner
+            // Meldung „Neues Geraet gekoppelt": dort steht die Geraeteliste zum Widerrufen.
+            // Nur die Seite selbst, kein Unterziel: ein Link darf hoechstens
+            // hinfuehren, nie eine Handlung wie Entkoppeln vorwaehlen.
+            "einstellungen" -> Ziel.Einstellungen.takeIf { teile.size == 1 }
             else -> null
         }
     }

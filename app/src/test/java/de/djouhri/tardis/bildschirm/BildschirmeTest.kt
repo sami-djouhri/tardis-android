@@ -38,8 +38,6 @@ import de.djouhri.tardis.navigation.AlarmeRoute
 import de.djouhri.tardis.navigation.TardisLeiste
 import de.djouhri.tardis.ui.tresore.NotknopfViewModel
 import de.djouhri.tardis.ui.reliability.ReliabilityScreen
-import de.djouhri.tardis.ui.topologie.TopologieScreen
-import de.djouhri.tardis.ui.topologie.TopologieViewModel
 import de.djouhri.tardis.ui.reliability.ReliabilityViewModel
 import de.djouhri.tardis.ui.wirte.WirteScreen
 import de.djouhri.tardis.ui.wirte.WirteViewModel
@@ -184,11 +182,6 @@ class BildschirmeTest {
     @Test
     fun inbox() = bild("08-inbox") {
         InboxScreen(InboxViewModel(InboxRepository(nieGerufen(InboxApi::class.java), demo)))
-    }
-
-    @Test
-    fun topologie() = bild("13-topologie") {
-        TopologieScreen(viewModel = TopologieViewModel(ops))
     }
 
     @Test

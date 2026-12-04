@@ -21,8 +21,6 @@ import de.djouhri.tardis.data.model.tardis.LabErgebnis
 import de.djouhri.tardis.data.model.tardis.LogsResponse
 import de.djouhri.tardis.data.model.tardis.ReliabilityResponse
 import de.djouhri.tardis.data.model.tardis.WirteResponse
-import de.djouhri.tardis.data.model.tardis.TopoZeitpunkt
-import de.djouhri.tardis.data.model.tardis.TopologieResponse
 import de.djouhri.tardis.data.model.tardis.ServiceActionResult
 import de.djouhri.tardis.data.model.tardis.ServiceSummary
 import de.djouhri.tardis.data.model.tardis.WartungErgebnis
@@ -108,16 +106,6 @@ class OpsRepository @Inject constructor(
         // Nur das Startfenster wird behalten: 6 h und 24 h waehlt man bewusst und online.
         if (fenster != 60) return runCatching { api.wirte(fenster) }
         return speicher.mitSpeicher(StandSpeicher.WIRTE, WirteResponse.serializer()) { api.wirte(fenster) }.map { it.daten }
-    }
-
-    suspend fun topologie(): Result<TopologieResponse> {
-        if (demo.isActive) return Result.success(DemoData.topologie)
-        return runCatching { api.topologie() }
-    }
-
-    suspend fun topologieZeitpunkt(vor: String): Result<TopoZeitpunkt> {
-        if (demo.isActive) return Result.success(DemoData.topologieZeitpunkt(vor))
-        return runCatching { api.topologieZeitpunkt(vor) }
     }
 
     suspend fun abruf(): Result<AbrufResponse> {

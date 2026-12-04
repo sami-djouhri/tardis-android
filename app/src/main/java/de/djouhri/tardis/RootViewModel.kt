@@ -5,13 +5,17 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import de.djouhri.tardis.data.demo.DemoModeManager
 import de.djouhri.tardis.data.local.SettingsStore
+import de.djouhri.tardis.data.local.StandSpeicher
 import de.djouhri.tardis.security.SessionState
 import de.djouhri.tardis.security.TokenAblauf
+import de.djouhri.tardis.widget.WidgetSpeicher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
@@ -23,7 +27,21 @@ class RootViewModel @Inject constructor(
     settingsStore: SettingsStore,
     demoModeManager: DemoModeManager,
     sessionState: SessionState,
+    stand: StandSpeicher,
+    widget: WidgetSpeicher,
 ) : ViewModel() {
+
+    init {
+        // Weist das Gateway dieses Geraet ab (abgelaufen, widerrufen), bleibt
+        // nichts vom Haus auf dem Telefon: kein gespeicherter Stand, kein
+        // Widget. Ein verlorenes Telefon soll nach dem Widerruf leer sein.
+        viewModelScope.launch {
+            sessionState.sessionExpired.filter { it }.collect {
+                stand.leeren()
+                widget.leeren()
+            }
+        }
+    }
 
     val target: StateFlow<RootTarget> =
         combine(settingsStore.isPaired, demoModeManager.active) { paired, demo ->
