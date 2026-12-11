@@ -21,6 +21,9 @@ import de.djouhri.tardis.data.model.tardis.HausbusAntwort
 import de.djouhri.tardis.data.model.tardis.HausbusEntscheidung
 import de.djouhri.tardis.data.model.tardis.HausbusErgebnis
 import de.djouhri.tardis.data.model.tardis.HausbusFreigabe
+import de.djouhri.tardis.data.model.tardis.PaketAntwort
+import de.djouhri.tardis.data.model.tardis.PaketErgebnis
+import de.djouhri.tardis.data.model.tardis.PaketUnterschrift
 import de.djouhri.tardis.data.model.tardis.SchluesselGemeldet
 import de.djouhri.tardis.data.model.tardis.SchluesselMelden
 import de.djouhri.tardis.data.model.tardis.Unterschrift
@@ -84,6 +87,16 @@ class FreigabenRepository @Inject constructor(
         return runCatching {
             api.hausbusEntscheiden(h.id, HausbusEntscheidung(if (freigeben) "freigeben" else "ablehnen", grund))
         }
+    }
+
+    suspend fun paket(): Result<PaketAntwort> {
+        if (demo.isActive) return Result.success(PaketAntwort())
+        return runCatching { api.paket() }
+    }
+
+    suspend fun paketFreigeben(u: PaketUnterschrift): Result<PaketErgebnis> {
+        if (demo.isActive) return Result.success(PaketErgebnis(u.teile.size))
+        return runCatching { api.paketFreigeben(u) }
     }
 
     suspend fun verlauf(): Result<List<VerlaufEintrag>> {

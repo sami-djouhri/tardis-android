@@ -35,6 +35,22 @@ class FreigabeNachrichtTest {
         assertArrayEquals(erwartet, FreigabeSchluessel.befehlNachricht("a", "0".repeat(64), 5L, "node1", "abbruch"))
     }
 
+    /** Derselbe Vektor in test_laeufer.py, test_agent.py und mobile-api/tests/test_pakete.py. */
+    @Test
+    fun paketNachrichtSortiertUndIstAbgestimmt() {
+        val zeilen = listOf(
+            "deploy wirt=node1 projekt=tanko repo=clients/tanko commit=" + "a".repeat(40),
+            "befehl wirt=host id=a-1 sha256=" + "0".repeat(64),
+        )
+        val erwartet = ("homelab-paket-v1\nausgestellt=1800000000\nteile=2\n" +
+            "befehl wirt=host id=a-1 sha256=" + "0".repeat(64) + "\n" +
+            "deploy wirt=node1 projekt=tanko repo=clients/tanko commit=" + "a".repeat(40) + "\n")
+            .toByteArray(Charsets.UTF_8)
+        assertArrayEquals(erwartet, FreigabeSchluessel.paketNachricht(zeilen, 1800000000L))
+        assertEquals(zeilen[1], FreigabeSchluessel.paketZeileBefehl("host", "a-1", "0".repeat(64)))
+        assertEquals(zeilen[0], FreigabeSchluessel.paketZeileDeploy("node1", "tanko", "clients/tanko", "a".repeat(40)))
+    }
+
     @Test
     fun fingerabdruckIstSha256KleinHex() {
         // SHA-256 von "abc", bekannter Pruefwert

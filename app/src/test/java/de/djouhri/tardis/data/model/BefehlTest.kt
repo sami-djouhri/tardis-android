@@ -54,4 +54,19 @@ class BefehlTest {
         assertTrue(a.befehle[0].laeuft && a.befehle[0].probe)
         assertEquals("node1", a.befehle[0].wirt)
     }
+
+    @Test
+    fun ampelUndDiffAusDerAntwort() {
+        val roh = """{"eingerichtet":true,"befehle":[{"id":"x","titel":"x","sha256":"${"0".repeat(64)}","inhalt":"echo",
+            "aendert":"eine Unit","ampel":"rot","ampel_gruende":["Löschen","Kern oder Öffentliches"],
+            "diff":"--- vorher\n+++ jetzt\n@@ -1 +1,2 @@\n-echo a\n+echo b\n+rm -rf x","diff_gegen":"gelaufen"}]}"""
+        val x = Json { ignoreUnknownKeys = true }.decodeFromString(BefehleAntwort.serializer(), roh).befehle[0]
+        assertEquals("eine Unit", x.aendert)
+        assertEquals("Heikel: Löschen, Kern oder Öffentliches", x.ampelText)
+        assertEquals(2 to 1, x.diffZaehler)
+        assertEquals("gelaufen", x.diffGegen)
+        // Aeltere Gateways schicken die Felder nicht: gruen, ohne Diff.
+        assertEquals("Liest nur oder ändert nichts Erkennbares", b(null).ampelText)
+        assertEquals(0 to 0, b(null).diffZaehler)
+    }
 }

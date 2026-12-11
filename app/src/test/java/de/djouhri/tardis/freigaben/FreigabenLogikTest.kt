@@ -4,6 +4,9 @@ import de.djouhri.tardis.data.model.tardis.Befehl
 import de.djouhri.tardis.data.model.tardis.BefehlAblehnung
 import de.djouhri.tardis.data.model.tardis.BefehlErgebnis
 import de.djouhri.tardis.data.model.tardis.HausbusAntwort
+import de.djouhri.tardis.data.model.tardis.PaketAntwort
+import de.djouhri.tardis.data.model.tardis.PaketTeil
+import de.djouhri.tardis.security.FreigabeSchluessel
 import de.djouhri.tardis.data.model.tardis.VerlaufEintrag
 import de.djouhri.tardis.data.repository.FreigabenRepository
 import org.junit.Assert.assertEquals
@@ -170,5 +173,36 @@ class FreigabenLogikTest {
         assertEquals("zwischen 9 und 20 Uhr", FreigabenLogik.zeitfensterText("09-20"))
         assertEquals("nachts", FreigabenLogik.zeitfensterText("nachts"))
         assertNull(FreigabenLogik.zeitfensterText(null))
+    }
+
+    @Test
+    fun befehlNurMitPassendemSha() {
+        val text = "#!/bin/sh\necho hallo\n"
+        val sha = FreigabenLogik.sha256Hex(text)
+        // fester Vektor: sha256("abc") wie hashlib
+        assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", FreigabenLogik.sha256Hex("abc"))
+        val ok = Befehl(id = "x", titel = "X", sha256 = sha, inhalt = text)
+        assertNull(FreigabenLogik.befehlAbweichung(ok))
+        // Gateway zeigt Text A und schickt den sha von Text B: nicht unterschreiben
+        val falsch = ok.copy(sha256 = FreigabenLogik.sha256Hex("rm -rf /\n"))
+        assertTrue(FreigabenLogik.befehlAbweichung(falsch) != null)
+    }
+
+    @Test
+    fun paketZeilenWerdenNachgerechnet() {
+        val text = "echo paket\n"
+        val sha = FreigabenLogik.sha256Hex(text)
+        val befehl = Befehl(id = "b1", titel = "B1", wirt = "host", sha256 = sha, inhalt = text)
+        val teilB = PaketTeil(art = "befehl", wirt = "host", titel = "B1", id = "b1", sha256 = sha,
+            zeile = FreigabeSchluessel.paketZeileBefehl("host", "b1", sha))
+        val teilD = PaketTeil(art = "deploy", wirt = "node1", titel = "tanko", projekt = "tanko", repo = "homelab/tanko",
+            commit = "abc123", zeile = FreigabeSchluessel.paketZeileDeploy("node1", "tanko", "homelab/tanko", "abc123"))
+        assertNull(FreigabenLogik.paketAbweichung(PaketAntwort(teile = listOf(teilB, teilD)), listOf(befehl)))
+        // Zeile zeigt auf einen anderen Commit als die Karte
+        val untergeschoben = teilD.copy(zeile = FreigabeSchluessel.paketZeileDeploy("node1", "tanko", "homelab/tanko", "fff"))
+        assertTrue(FreigabenLogik.paketAbweichung(PaketAntwort(teile = listOf(untergeschoben)), listOf(befehl)) != null)
+        // Befehl nicht geladen oder Text weicht ab
+        assertTrue(FreigabenLogik.paketAbweichung(PaketAntwort(teile = listOf(teilB)), emptyList()) != null)
+        assertTrue(FreigabenLogik.paketAbweichung(PaketAntwort(teile = listOf(teilB)), listOf(befehl.copy(inhalt = "anders"))) != null)
     }
 }

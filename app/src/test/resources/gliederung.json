@@ -1,0 +1,53 @@
+{
+  "_hinweis": "Die eine Gliederung von Tardis-Web und Tardis-App (Owner-Wahl 2026-12-09). Fuenf Bereiche mit denselben Namen in beiden Oberflaechen. Web: frontend/src/lib/flaechen.ts, Test frontend/tests/gliederung.test.ts. App: Kopie unter tardis-android/app/src/test/resources/gliederung.json, Test GliederungTest.kt; der Web-Test vergleicht beide Kopien. Werte fuer web: unterseite (eigene Reiterseite), teil (Karte auf der Bereichsseite), geplant, nein. Werte fuer app: ziel (eigene Seite), teil (Karte auf der Bereichsseite), geplant (Tardis eins 3 bzw. 4), web (oeffnet das Web), nein.",
+  "bereiche": [
+    {
+      "id": "uebersicht", "label": "Übersicht",
+      "inhalte": [
+        { "id": "lage", "label": "Lage", "web": "teil", "app": "teil" },
+        { "id": "wirte", "label": "Wirte", "web": "teil", "app": "ziel" },
+        { "id": "leitstand", "label": "Leitstand", "web": "teil", "app": "ziel" },
+        { "id": "kapazitaet", "label": "Kapazität", "web": "teil", "app": "ziel" },
+        { "id": "downloads", "label": "Downloads", "web": "teil", "app": "nein" }
+      ]
+    },
+    {
+      "id": "freigaben", "label": "Freigaben",
+      "inhalte": [
+        { "id": "offen", "label": "Offen", "web": "unterseite", "app": "teil", "hinweis": "Web: die Seite mit den vier Karten darunter, nur ansehen; App: die Freigaben-Seite selbst" },
+        { "id": "deploys", "label": "Deploys", "web": "teil", "app": "teil" },
+        { "id": "befehle", "label": "Befehle", "web": "teil", "app": "teil" },
+        { "id": "tagespaket", "label": "Tagespaket", "web": "teil", "app": "teil" },
+        { "id": "hausbus-fragen", "label": "Hausbus-Fragen", "web": "teil", "app": "teil" },
+        { "id": "schritte", "label": "Deine Schritte", "web": "unterseite", "app": "ziel" }
+      ]
+    },
+    {
+      "id": "dienste", "label": "Dienste",
+      "inhalte": [
+        { "id": "bestand", "label": "Bestand", "web": "teil", "app": "teil" },
+        { "id": "verfuegbarkeit", "label": "Verfügbarkeit", "web": "teil", "app": "ziel" },
+        { "id": "abruf", "label": "Auf Abruf", "web": "teil", "app": "ziel" }
+      ]
+    },
+    {
+      "id": "betrieb", "label": "Betrieb",
+      "inhalte": [
+        { "id": "alarme", "label": "Alarme", "web": "unterseite", "app": "ziel" },
+        { "id": "backups", "label": "Sicherungen", "web": "unterseite", "app": "ziel" },
+        { "id": "sicherheit", "label": "Sicherheit", "web": "unterseite", "app": "ziel" },
+        { "id": "heilung", "label": "Heilung", "web": "unterseite", "app": "ziel" },
+        { "id": "ereignisse", "label": "Ereignisse", "web": "unterseite", "app": "teil" },
+        { "id": "hausbus", "label": "Hausbus", "web": "unterseite", "app": "ziel" },
+        { "id": "eingang", "label": "Eingang", "web": "unterseite", "app": "ziel" },
+        { "id": "meldungen", "label": "Meldungen", "web": "unterseite", "app": "teil", "hinweis": "App: Glocke auf der Uebersicht, keine Betrieb-Kachel; nachtragen, sobald die App Betrieb erweitert" },
+        { "id": "kopplung", "label": "App koppeln", "web": "unterseite", "app": "nein", "versteckt": true },
+        { "id": "lab", "label": "Windows-Lab", "web": "unterseite", "app": "teil", "versteckt": true }
+      ]
+    },
+    {
+      "id": "topologie", "label": "Topologie",
+      "inhalte": []
+    }
+  ]
+}

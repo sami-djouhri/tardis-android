@@ -58,7 +58,7 @@ fun UpdateBanner(viewModel: UpdateViewModel) {
                     when (urteil) {
                         HashUrteil.PASST -> "Geladen, Prüfsumme stimmt."
                         HashUrteil.OHNE_VERGLEICH ->
-                            "Geladen. Das Gateway hat keine Prüfsumme genannt, verglichen wurde also nichts."
+                            "Das Gateway nennt keine Prüfsumme, die Datei wurde verworfen."
                         HashUrteil.ABWEICHUNG -> "Prüfsumme stimmt nicht, die Datei wurde verworfen."
                     },
                     style = MaterialTheme.typography.bodySmall,

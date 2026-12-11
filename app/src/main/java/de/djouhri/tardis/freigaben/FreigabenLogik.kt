@@ -4,6 +4,10 @@ import de.djouhri.tardis.data.model.tardis.Befehl
 import de.djouhri.tardis.data.model.tardis.BefehleAntwort
 import de.djouhri.tardis.data.model.tardis.FreigabenAntwort
 import de.djouhri.tardis.data.model.tardis.HausbusAntwort
+import de.djouhri.tardis.data.model.tardis.PaketAntwort
+import de.djouhri.tardis.data.model.tardis.PaketTeil
+import de.djouhri.tardis.security.FreigabeSchluessel
+import java.security.MessageDigest
 import de.djouhri.tardis.data.model.tardis.VerlaufEintrag
 import java.time.Duration
 import java.time.Instant
@@ -17,6 +21,44 @@ import java.util.Locale
  * Texte im Verlauf und was der Waechter neu melden soll. Getestet in FreigabenLogikTest.
  */
 object FreigabenLogik {
+
+    /** sha256 ueber den Skripttext, so wie mobile-api ihn rechnet (`hashlib.sha256(inhalt.encode())`). */
+    fun sha256Hex(text: String): String =
+        MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+
+    /**
+     * Unterschrieben wird nur, was die App selbst nachrechnen kann: der sha256 des gezeigten
+     * Skripttexts muss zu dem Wert passen, den das Gateway mitschickt. Sonst `null`, und der
+     * Fehlertext steht im Rueckgabewert von [befehlAbweichung].
+     */
+    fun befehlAbweichung(b: Befehl): String? =
+        if (sha256Hex(b.inhalt) == b.sha256) null
+        else "${b.titel}: der gezeigte Skripttext passt nicht zum mitgeschickten sha256, nicht unterschrieben"
+
+    /**
+     * Tagespaket: jede Manifestzeile wird aus den gezeigten Feldern neu gebaut und muss gleich
+     * sein; ein Befehls-Teil muss zu einem geladenen Befehl gehoeren, dessen Text denselben
+     * sha256 ergibt. Liefert den ersten Widerspruch oder `null`.
+     */
+    fun paketAbweichung(p: PaketAntwort, befehle: List<Befehl>?): String? {
+        for (t in p.teile) {
+            val erwartet = erwarteteZeile(t) ?: return "${t.titel}: Teil ohne Pflichtfelder, nicht unterschrieben"
+            if (erwartet != t.zeile) return "${t.titel}: Manifestzeile passt nicht zu den gezeigten Angaben, nicht unterschrieben"
+            if (t.art == "befehl") {
+                val b = befehle?.firstOrNull { it.wirt == t.wirt && it.id == t.id }
+                    ?: return "${t.titel}: Befehl nicht geladen, Skripttext nicht pruefbar; erst neu laden"
+                if (sha256Hex(b.inhalt) != t.sha256) return "${t.titel}: Skripttext passt nicht zum sha256 im Paket, nicht unterschrieben"
+            }
+        }
+        return null
+    }
+
+    private fun erwarteteZeile(t: PaketTeil): String? = when (t.art) {
+        "befehl" -> if (t.id != null && t.sha256 != null) FreigabeSchluessel.paketZeileBefehl(t.wirt, t.id, t.sha256) else null
+        "deploy" -> if (t.projekt != null && t.repo != null && t.commit != null)
+            FreigabeSchluessel.paketZeileDeploy(t.wirt, t.projekt, t.repo, t.commit) else null
+        else -> null
+    }
 
     /** Ab hier erinnert der Waechter noch einmal und die Karte zeigt die Wartezeit gelb. */
     val ERINNERN_NACH: Duration = Duration.ofHours(24)

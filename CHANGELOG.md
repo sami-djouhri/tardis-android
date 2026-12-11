@@ -1,5 +1,31 @@
 # Changelog
 
+## Freigaben rechnen selbst nach (2026-12-09, 2.0.50)
+
+Bevor die App einen Befehl unterschreibt, rechnet sie den Prüfwert aus dem
+Skripttext, den du gesehen hast, selbst aus. Passt er nicht zu dem Wert, den
+der Dienst mitschickt, unterschreibt sie nicht und sagt das. Beim Tagespaket
+baut sie jede Zeile aus den gezeigten Angaben neu und vergleicht sie. So kann
+auch ein manipulierter Dienst dir kein anderes Skript unterschieben.
+
+## Tagespaket (2026-12-07, 2.0.49)
+
+Warten mehrere Freigaben, steht oben eine Karte „Tagespaket“. Sie zählt die
+Befehle und Deploys, zeigt die schlechteste Ampel und nach „Teile ansehen“
+jeden Teil mit Ampel und Begründung. „Alles freigeben“ unterschreibt dann
+einmal für alle Teile. Jeder Wirt prüft diese eine Unterschrift selbst und
+nimmt nur den Teil an, der ihn nennt. Was nicht ins Paket kann, etwa weil ein
+Läufer noch alt ist, steht mit Grund darunter. Einzeln freigeben geht weiter.
+
+## Freigaben leichter lesen (2026-12-07, 2.0.48)
+
+Jeder Befehl zeigt oben, was er tut, was er ändert und wie er rückgängig geht.
+Darunter steht eine Ampel mit Begründung: Rot heißt, das Skript fasst etwas
+Heikles an, etwa Tresore, Löschen, Firewall und Schlüssel oder Kern-Dienste.
+Gelb heißt, es ändert etwas am Wirt. Hat sich ein Skript seit dem letzten Lauf
+geändert, zeigt „Änderung“ genau die neuen und entfernten Zeilen. Die Ampel
+hilft beim Lesen, ansehen musst du das Skript vor der Freigabe weiterhin.
+
 ## Leiste nach Nutzung (2026-12-04, 2.0.47)
 
 Die untere Leiste zeigt jetzt Start, Freigaben, Dienste, Alarme und Mehr.

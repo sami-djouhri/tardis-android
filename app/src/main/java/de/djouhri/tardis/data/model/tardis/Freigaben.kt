@@ -105,6 +105,8 @@ data class Befehl(
     val id: String,
     val titel: String,
     val warum: String? = null,
+    /** Kopfzeile `# aendert:`: was der Lauf am Wirt aendert (seit 2.0.48). */
+    val aendert: String? = null,
     val rueckweg: String? = null,
     /** Aufgaben-ID des Handgriffs, zu dem das Skript gehoert. */
     val schritt: String? = null,
@@ -127,7 +129,27 @@ data class Befehl(
     val zeitfenster: String? = null,
     /** Außerhalb des Fensters lehnt das Gateway den echten Lauf mit 409 ab. */
     @SerialName("zeitfenster_offen") val zeitfensterOffen: Boolean = true,
+    /** Ampel aus dem Skripttext: "rot", "gelb" oder "gruen", vom Gateway gerechnet (seit 2.0.48). */
+    val ampel: String = "gruen",
+    @SerialName("ampel_gruende") val ampelGruende: List<String> = emptyList(),
+    /** Unified Diff gegen die zuletzt gelaufene ("gelaufen") oder die vorige Fassung ("vorige"). */
+    val diff: String? = null,
+    @SerialName("diff_gegen") val diffGegen: String? = null,
 ) {
+    /** Satz zur Ampel: das Wort traegt die Aussage, die Farbe nur die Stufe. */
+    val ampelText: String get() = when (ampel) {
+        "rot" -> "Heikel: " + ampelGruende.joinToString()
+        "gelb" -> "Ändert den Wirt: " + ampelGruende.joinToString()
+        else -> "Liest nur oder ändert nichts Erkennbares"
+    }
+
+    /** Zeilen, die der Diff hinzufuegt bzw. entfernt (ohne die Kopfzeilen `+++`/`---`). */
+    val diffZaehler: Pair<Int, Int> get() {
+        val zeilen = diff?.lines().orEmpty()
+        return zeilen.count { it.startsWith("+") && !it.startsWith("+++") } to
+            zeilen.count { it.startsWith("-") && !it.startsWith("---") }
+    }
+
     val laeuft: Boolean get() = ergebnis?.zustand == "laeuft" && !ergebnis.veraltet
 
     /** Ein Probelauf zaehlt nicht als erledigt. */
@@ -229,3 +251,67 @@ data class VerlaufEintrag(
 
 @Serializable
 data class BefehlAngenommen(val angenommen: Boolean = false)
+
+/**
+ * Tagespaket (seit 2.0.49, `GET /v1/pakete`, ZIELBILD 113 B3): alle offenen Befehle
+ * und wartenden Deploys, die mit EINER Unterschrift freigegeben werden koennen.
+ * Unterschrieben wird das Manifest aus den `zeile`n (FreigabeSchluessel.paketNachricht).
+ */
+@Serializable
+data class PaketTeil(
+    /** "befehl" oder "deploy" */
+    val art: String,
+    val wirt: String,
+    val titel: String,
+    /** Die Zeile, die diesen Teil im Manifest vertritt; der Wirt prueft genau sie. */
+    val zeile: String,
+    val ampel: String = "rot",
+    val gruende: List<String> = emptyList(),
+    val id: String? = null,
+    val sha256: String? = null,
+    val aendert: String? = null,
+    val projekt: String? = null,
+    val repo: String? = null,
+    val commit: String? = null,
+    val betreff: String? = null,
+    val commits: Int = 0,
+) {
+    fun eingabe(): PaketTeilEin = PaketTeilEin(art, wirt, id = id, sha256 = sha256, projekt = projekt, commit = commit)
+}
+
+@Serializable
+data class PaketAusgelassen(val art: String, val wirt: String, val titel: String, val grund: String)
+
+@Serializable
+data class PaketAntwort(
+    val teile: List<PaketTeil> = emptyList(),
+    /** Was heute nicht ins Paket kann, mit Grund (alter Laeufer, Agent ohne Paketformat, Festnagelung). */
+    val ausgelassen: List<PaketAusgelassen> = emptyList(),
+    /** Schlechteste Ampel aller Teile. */
+    val ampel: String = "gruen",
+    val laeufer: Map<String, Int> = emptyMap(),
+    val agenten: Map<String, Int> = emptyMap(),
+) {
+    val zeilen: List<String> get() = teile.map { it.zeile }
+}
+
+@Serializable
+data class PaketTeilEin(
+    val art: String,
+    val wirt: String,
+    val id: String? = null,
+    val sha256: String? = null,
+    val projekt: String? = null,
+    val commit: String? = null,
+)
+
+@Serializable
+data class PaketUnterschrift(
+    val ausgestellt: Long,
+    val schluessel: String,
+    val signatur: String,
+    val teile: List<PaketTeilEin>,
+)
+
+@Serializable
+data class PaketErgebnis(val freigegeben: Int = 0, val teile: List<String> = emptyList())

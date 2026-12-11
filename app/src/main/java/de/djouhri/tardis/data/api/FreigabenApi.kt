@@ -12,6 +12,9 @@ import de.djouhri.tardis.data.model.tardis.FreigabenAntwort
 import de.djouhri.tardis.data.model.tardis.HausbusAntwort
 import de.djouhri.tardis.data.model.tardis.HausbusEntscheidung
 import de.djouhri.tardis.data.model.tardis.HausbusErgebnis
+import de.djouhri.tardis.data.model.tardis.PaketAntwort
+import de.djouhri.tardis.data.model.tardis.PaketErgebnis
+import de.djouhri.tardis.data.model.tardis.PaketUnterschrift
 import de.djouhri.tardis.data.model.tardis.SchluesselGemeldet
 import de.djouhri.tardis.data.model.tardis.SchluesselMelden
 import de.djouhri.tardis.data.model.tardis.Unterschrift
@@ -63,4 +66,11 @@ interface FreigabenApi {
 
     @GET("v1/freigaben/verlauf")
     suspend fun verlauf(): List<VerlaufEintrag>
+
+    /** Tagespaket: eine Unterschrift fuer alle Teile; die Schranke bleiben Laeufer und Agent. */
+    @GET("v1/pakete")
+    suspend fun paket(): PaketAntwort
+
+    @POST("v1/pakete/freigeben")
+    suspend fun paketFreigeben(@Body body: PaketUnterschrift): PaketErgebnis
 }

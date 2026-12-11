@@ -37,6 +37,22 @@ class FreigabeSchluessel @Inject constructor() {
             else "homelab-befehl-v2\nwirt=$wirt\nid=$id\nsha256=$sha256\nmodus=$modus\nausgestellt=$ausgestellt\n"
             ).toByteArray(Charsets.UTF_8)
 
+        /**
+         * Tagespaket (ZIELBILD 113 B3): eine Unterschrift ueber ein Manifest mit vielen Teilen.
+         * Gleich zu befehls-freigabe/laeufer.py, pull-deploy/agent/freigabe.py und mobile-api/app/paket.py:
+         * Kopf, Zeit, Anzahl, dann die Zeilen sortiert, jede mit Zeilenumbruch.
+         */
+        fun paketNachricht(zeilen: List<String>, ausgestellt: Long): ByteArray {
+            val teile = zeilen.sorted()
+            return ("homelab-paket-v1\nausgestellt=$ausgestellt\nteile=${teile.size}\n" +
+                teile.joinToString("") { "$it\n" }).toByteArray(Charsets.UTF_8)
+        }
+
+        fun paketZeileBefehl(wirt: String, id: String, sha256: String): String = "befehl wirt=$wirt id=$id sha256=$sha256"
+
+        fun paketZeileDeploy(wirt: String, projekt: String, repo: String, commit: String): String =
+            "deploy wirt=$wirt projekt=$projekt repo=$repo commit=$commit"
+
         /** SHA-256 ueber SubjectPublicKeyInfo, klein-hex; dieselbe Zahl rechnet der Zielwirt. */
         fun fingerabdruck(spki: ByteArray): String =
             MessageDigest.getInstance("SHA-256").digest(spki).joinToString("") { "%02x".format(it) }

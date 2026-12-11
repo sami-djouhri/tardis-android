@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.text.withStyle
 import androidx.compose.material3.Button
 import de.djouhri.tardis.ui.components.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -85,6 +86,8 @@ import de.djouhri.tardis.data.model.tardis.BefehleAntwort
 import de.djouhri.tardis.data.model.tardis.VerlaufEintrag
 import de.djouhri.tardis.data.model.tardis.HausbusAntwort
 import de.djouhri.tardis.data.model.tardis.HausbusFreigabe
+import de.djouhri.tardis.data.model.tardis.PaketAntwort
+import de.djouhri.tardis.data.model.tardis.PaketUnterschrift
 import de.djouhri.tardis.freigaben.FreigabenLogik
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.AlertDialog
@@ -103,6 +106,8 @@ data class FreigabenUiState(
     val verlauf: List<VerlaufEintrag> = emptyList(),
     /** Hausbus-Freigaben von brain-bus (seit 2.0.33); `null` = nicht geladen oder Gateway kennt sie nicht. */
     val hausbus: HausbusAntwort? = null,
+    /** Tagespaket (seit 2.0.49); `null` = nicht geladen oder Gateway kennt es nicht. */
+    val paket: PaketAntwort? = null,
     /** Fingerabdruck des eigenen Freigabeschluessels, `null` = noch keiner erzeugt. */
     val fingerabdruck: String? = null,
     val beschaeftigt: String? = null,
@@ -146,6 +151,27 @@ class FreigabenViewModel @Inject constructor(
                 if (h.erreichbar) FreigabeWaechter.meldenHausbus(context, h.freigaben)
             }
             repository.verlauf().onSuccess { v -> _state.update { it.copy(verlauf = v) } }
+            repository.paket().onSuccess { p -> _state.update { it.copy(paket = p) } }
+        }
+    }
+
+    fun paketUnterschreiben(p: PaketAntwort, bestaetigt: Signature) {
+        val fp = _state.value.fingerabdruck ?: return
+        FreigabenLogik.paketAbweichung(p, _state.value.befehle?.befehle)?.let { melde(it, fehler = true); return }
+        viewModelScope.launch {
+            _state.update { it.copy(beschaeftigt = "paket", meldung = null) }
+            val ausgestellt = System.currentTimeMillis() / 1000
+            val sig = runCatching {
+                schluessel.unterschreiben(bestaetigt, FreigabeSchluessel.paketNachricht(p.zeilen, ausgestellt))
+            }.getOrElse { e ->
+                melde("Unterschrift gescheitert: ${e.message}", fehler = true)
+                return@launch
+            }
+            repository.paketFreigeben(PaketUnterschrift(ausgestellt, fp, sig, p.teile.map { it.eingabe() })).fold(
+                onSuccess = { r -> melde("Paket freigegeben: ${r.freigegeben} Teile. Läufer und Wirte legen los.") },
+                onFailure = { e -> melde("Paket: ${e.userMessage()}", fehler = true) },
+            )
+            load()
         }
     }
 
@@ -223,6 +249,7 @@ class FreigabenViewModel @Inject constructor(
      */
     fun befehlUnterschreiben(b: Befehl, bestaetigt: Signature, modus: String) {
         val fp = _state.value.fingerabdruck ?: return
+        FreigabenLogik.befehlAbweichung(b)?.let { melde(it, fehler = true); return }
         viewModelScope.launch {
             _state.update { it.copy(beschaeftigt = "befehl:${b.id}", meldung = null) }
             val ausgestellt = System.currentTimeMillis() / 1000
@@ -349,6 +376,18 @@ fun FreigabenScreen(viewModel: FreigabenViewModel = hiltViewModel()) {
         )
     }
 
+    val paketFreigeben: (PaketAntwort) -> Unit = freigeben@{ p ->
+        if (deviceAuth == null || !deviceAuth.canAuthenticate()) return@freigeben
+        val sig = viewModel.vorbereiten() ?: return@freigeben
+        deviceAuth.unterschreiben(
+            title = "Tagespaket mit ${p.teile.size} Teilen freigeben",
+            subtitle = p.teile.joinToString { it.titel }.take(120),
+            signature = sig,
+            onSuccess = { viewModel.paketUnterschreiben(p, it) },
+            onFailed = { },
+        )
+    }
+
     val hausbusFreigeben: (HausbusFreigabe) -> Unit = freigeben@{ h ->
         if (deviceAuth == null || !deviceAuth.canAuthenticate()) return@freigeben
         deviceAuth.authenticate(
@@ -382,6 +421,7 @@ fun FreigabenScreen(viewModel: FreigabenViewModel = hiltViewModel()) {
             onDeployAblehnen = { w, grund -> viewModel.deployAblehnen(w, grund) },
             onHausbus = hausbusFreigeben,
             onHausbusAblehnen = { h, grund -> viewModel.hausbusEntscheiden(h, freigeben = false, grund = grund) },
+            onPaket = paketFreigeben,
         )
     }
 }
@@ -399,6 +439,7 @@ internal fun FreigabenInhalt(
     onDeployAblehnen: (WartendeFreigabe, String) -> Unit = { _, _ -> },
     onHausbus: (HausbusFreigabe) -> Unit = {},
     onHausbusAblehnen: (HausbusFreigabe, String) -> Unit = { _, _ -> },
+    onPaket: (PaketAntwort) -> Unit = {},
 ) {
     // Ablehnen fragt nach dem Grund; bei Deploys und Befehlen wird er zur Aufgabe.
     var ablehnen by remember { mutableStateOf<Pair<String, (String) -> Unit>?>(null) }
@@ -439,6 +480,15 @@ internal fun FreigabenInhalt(
             Text(
                 "Ohne Fingerabdruck oder Geräte-PIN kann diese App nicht freigeben. Geräteschutz in Android einrichten.",
                 color = MaterialTheme.colorScheme.error,
+            )
+        }
+        // Tagespaket zuerst: ab zwei Teilen lohnt die eine Unterschrift (ZIELBILD 113 B3).
+        state.paket?.takeIf { it.teile.size >= 2 }?.let { p ->
+            PaketKarte(
+                p,
+                aktiv = state.schluesselGemeldet && geraeteschutz && state.beschaeftigt == null,
+                beschaeftigt = state.beschaeftigt == "paket",
+                onFreigeben = { onPaket(p) },
             )
         }
         if (a != null && a.konfiguriert) {
@@ -502,6 +552,70 @@ internal fun FreigabenInhalt(
         Spacer(Modifier.height(4.dp))
         SchluesselKarte(state, onSchluessel)
     }
+    }
+}
+
+@Composable
+private fun PaketKarte(p: PaketAntwort, aktiv: Boolean, beschaeftigt: Boolean, onFreigeben: () -> Unit) {
+    var offen by remember(p.zeilen) { mutableStateOf(false) }
+    var gesehen by remember(p.zeilen) { mutableStateOf(false) }
+    val befehle = p.teile.count { it.art == "befehl" }
+    val deploys = p.teile.size - befehle
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(Abstand.karte), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Spacer(Modifier.size(12.dp).background(ampelFarbe(p.ampel), RoundedCornerShape(6.dp)))
+                Spacer(Modifier.width(8.dp))
+                Text("Tagespaket: ${p.teile.size} Teile", fontWeight = FontWeight.SemiBold)
+            }
+            Text(
+                listOfNotNull(
+                    befehle.takeIf { it > 0 }?.let { if (it == 1) "1 Befehl" else "$it Befehle" },
+                    deploys.takeIf { it > 0 }?.let { if (it == 1) "1 Deploy" else "$it Deploys" },
+                ).joinToString(" und ") + ", eine Unterschrift. " + when (p.ampel) {
+                    "rot" -> "Mindestens ein Teil ist heikel."
+                    "gelb" -> "Teile ändern etwas am Wirt."
+                    else -> "Alle Teile grün."
+                },
+                color = if (p.ampel == "rot") StatusDown else TextLeise, style = MaterialTheme.typography.bodySmall,
+            )
+            if (offen) {
+                p.teile.forEach { t ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Spacer(Modifier.size(8.dp).background(ampelFarbe(t.ampel), RoundedCornerShape(4.dp)))
+                        Spacer(Modifier.width(8.dp))
+                        Column {
+                            Text(t.titel, style = MaterialTheme.typography.bodyMedium)
+                            val zusatz = when (t.art) {
+                                "befehl" -> listOfNotNull(t.aendert?.let { "ändert: $it" }, "sha256 ${t.sha256?.take(12)}…")
+                                else -> listOfNotNull(t.betreff, "${kurz(t.commit)} · ${t.commits} Commit(s)")
+                            }
+                            Text(zusatz.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = TextLeise)
+                            if (t.gruende.isNotEmpty()) {
+                                Text(t.gruende.joinToString(), style = MaterialTheme.typography.bodySmall,
+                                    color = if (t.ampel == "rot") StatusDown else TextLeise)
+                            }
+                        }
+                    }
+                }
+                if (p.ausgelassen.isNotEmpty()) {
+                    Text("Nicht im Paket:", style = MaterialTheme.typography.bodySmall, color = TextLeise,
+                        modifier = Modifier.padding(top = 4.dp))
+                    p.ausgelassen.forEach {
+                        Text("• ${it.titel}: ${it.grund}", style = MaterialTheme.typography.bodySmall, color = TextLeise)
+                    }
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedButton(onClick = { offen = !offen; gesehen = true }) {
+                    Text(if (offen) "Teile zu" else "Teile ansehen", maxLines = 1)
+                }
+                Button(onClick = onFreigeben, enabled = aktiv && gesehen) {
+                    if (beschaeftigt) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                    else Text(if (gesehen) "Alles freigeben" else "Erst die Teile ansehen", maxLines = 1)
+                }
+            }
+        }
     }
 }
 
@@ -758,6 +872,7 @@ private fun BefehlKarte(
     LaunchedEffect(hervorheben) { if (hervorheben) anrollen.bringIntoView() }
     val rahmen = if (hervorheben) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, MaterialTheme.shapes.medium) else Modifier
     var skriptOffen by remember { mutableStateOf(false) }
+    var diffOffen by remember(b.sha256) { mutableStateOf(false) }
     var gesehen by remember(b.sha256) { mutableStateOf(false) }
     // Gescheitert: Ausgabe gleich offen, das ist der erste Blick, den man braucht.
     var ausgabeOffen by remember(b.ergebnis?.ende, b.ergebnis?.zustand) { mutableStateOf(b.gescheitert) }
@@ -768,8 +883,17 @@ private fun BefehlKarte(
                 Text(b.titel, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 if (b.wirt != "host") Marke(b.wirt, MaterialTheme.colorScheme.primary)
             }
-            b.warum?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            // Zusammenfassung (ZIELBILD 113 B2): tut, aendert, Rueckweg, darunter die Ampel.
+            b.warum?.let { Text("Tut: $it", style = MaterialTheme.typography.bodySmall) }
+            b.aendert?.let { Text("Ändert: $it", style = MaterialTheme.typography.bodySmall) }
             b.rueckweg?.let { Text("Rückweg: $it", style = MaterialTheme.typography.bodySmall, color = TextLeise) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val ampelFarbe = when (b.ampel) { "rot" -> StatusDown; "gelb" -> StatusWarn; else -> StatusUp }
+                Spacer(Modifier.size(10.dp).background(ampelFarbe, RoundedCornerShape(5.dp)))
+                Spacer(Modifier.width(8.dp))
+                Text(b.ampelText, color = if (b.ampel == "rot") StatusDown else MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.bodySmall, fontWeight = if (b.ampel == "rot") FontWeight.SemiBold else null)
+            }
             val (zustand, farbe) = befehlZustand(b)
             Text(zustand, color = farbe, style = MaterialTheme.typography.bodySmall)
             FreigabenLogik.liegtText(b.seit)?.takeIf { b.offen }?.let {
@@ -811,12 +935,20 @@ private fun BefehlKarte(
                         .horizontalScroll(rememberScrollState()),
                 )
             }
+            if (diffOffen) b.diff?.let { DiffText(it) }
             if (e != null && (b.laeuft || (ausgabeOffen && e.ausgabe.isNotBlank()))) Ausgabe(e.ausgabe, b.laeuft)
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
             ) {
+                if (b.diff != null && b.offen) {
+                    val (plus, minus) = b.diffZaehler
+                    val gegen = if (b.diffGegen == "gelaufen") "seit dem Lauf" else "seit der vorigen Fassung"
+                    OutlinedButton(onClick = { diffOffen = !diffOffen }) {
+                        Text(if (diffOffen) "Änderung zu" else "Änderung $gegen (+$plus −$minus)", maxLines = 1)
+                    }
+                }
                 OutlinedButton(onClick = { skriptOffen = !skriptOffen; gesehen = true }) {
                     Text(if (skriptOffen) "Skript zu" else "Skript (${b.inhalt.lines().size} Z.)", maxLines = 1)
                 }
@@ -852,6 +984,37 @@ private fun BefehlKarte(
             }
         }
     }
+}
+
+/** Diff mit Farbe je Zeile; + und − am Zeilenanfang tragen die Aussage auch ohne Farbe. */
+@Composable
+private fun DiffText(diff: String) {
+    val text = androidx.compose.ui.text.buildAnnotatedString {
+        diff.lines().forEachIndexed { i, z ->
+            if (i > 0) append("\n")
+            val farbe = when {
+                z.startsWith("+++") || z.startsWith("---") -> TextLeise
+                z.startsWith("+") -> StatusUp
+                z.startsWith("-") -> StatusDown
+                z.startsWith("@@") -> TextLeise
+                else -> null
+            }
+            if (farbe != null) withStyle(androidx.compose.ui.text.SpanStyle(color = farbe)) { append(z) } else append(z)
+        }
+    }
+    Text(
+        text,
+        fontFamily = FontFamily.Monospace,
+        fontSize = 11.sp,
+        softWrap = false,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(max = 320.dp)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(8.dp)
+            .verticalScroll(rememberScrollState())
+            .horizontalScroll(rememberScrollState()),
+    )
 }
 
 @Composable
