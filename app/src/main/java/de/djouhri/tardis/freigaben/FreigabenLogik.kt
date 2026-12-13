@@ -41,9 +41,11 @@ object FreigabenLogik {
      * sha256 ergibt. Liefert den ersten Widerspruch oder `null`.
      */
     fun paketAbweichung(p: PaketAntwort, befehle: List<Befehl>?): String? {
+        if (p.teile.isEmpty()) return "Nichts ausgewählt"
         for (t in p.teile) {
+            if (t.modus == "probe-lauf" && !t.probeLauf) return "${t.titel}: Probe dann Lauf geht hier nicht, nicht unterschrieben"
             val erwartet = erwarteteZeile(t) ?: return "${t.titel}: Teil ohne Pflichtfelder, nicht unterschrieben"
-            if (erwartet != t.zeile) return "${t.titel}: Manifestzeile passt nicht zu den gezeigten Angaben, nicht unterschrieben"
+            if (erwartet != t.zeileWirksam) return "${t.titel}: Manifestzeile passt nicht zu den gezeigten Angaben, nicht unterschrieben"
             if (t.art == "befehl") {
                 val b = befehle?.firstOrNull { it.wirt == t.wirt && it.id == t.id }
                     ?: return "${t.titel}: Befehl nicht geladen, Skripttext nicht pruefbar; erst neu laden"
@@ -54,11 +56,28 @@ object FreigabenLogik {
     }
 
     private fun erwarteteZeile(t: PaketTeil): String? = when (t.art) {
-        "befehl" -> if (t.id != null && t.sha256 != null) FreigabeSchluessel.paketZeileBefehl(t.wirt, t.id, t.sha256) else null
+        "befehl" -> if (t.id != null && t.sha256 != null) FreigabeSchluessel.paketZeileBefehl(t.wirt, t.id, t.sha256, t.modus) else null
         "deploy" -> if (t.projekt != null && t.repo != null && t.commit != null)
             FreigabeSchluessel.paketZeileDeploy(t.wirt, t.projekt, t.repo, t.commit) else null
         else -> null
     }
+
+    /** Schluessel eines Teils fuer Auswahl und Probe-Haken: die Zeile ohne Modus ist je Teil eindeutig. */
+    fun teilSchluessel(t: PaketTeil): String = t.zeile
+
+    /**
+     * Was unterschrieben wird: nur die angehakten Teile, Befehle mit Probe-Haken als
+     * Probe dann Lauf (nur wo das Gateway es anbietet). Unterschrieben ist genau diese Auswahl,
+     * ein nicht gewaehlter Teil bleibt offen und kommt morgen wieder.
+     */
+    fun paketAuswahl(p: PaketAntwort, gewaehlt: Set<String>, probe: Set<String>): PaketAntwort =
+        p.copy(teile = p.teile.filter { teilSchluessel(it) in gewaehlt }.map { t ->
+            if (t.art == "befehl" && t.probeLauf && teilSchluessel(t) in probe) t.copy(modus = "probe-lauf") else t
+        })
+
+    /** Vorauswahl: alles angehakt, Probe vorab ueberall, wo sie geht. */
+    fun vorauswahl(p: PaketAntwort): Pair<Set<String>, Set<String>> =
+        p.teile.map { teilSchluessel(it) }.toSet() to p.teile.filter { it.probeLauf }.map { teilSchluessel(it) }.toSet()
 
     /** Ab hier erinnert der Waechter noch einmal und die Karte zeigt die Wartezeit gelb. */
     val ERINNERN_NACH: Duration = Duration.ofHours(24)

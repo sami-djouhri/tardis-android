@@ -25,6 +25,10 @@ data class Alarm(
     val seit: String? = null,
     /** Kurze Alarm-ID (z.B. A-7K2Q), dieselbe wie im ntfy-Titel und in Tardis-Web. */
     @SerialName("kurz_id") val kurzId: String? = null,
+    /** Was tun, aus der Regel (Annotation `hinweis`), wie im Alarmblatt von Tardis-Web. */
+    val hinweis: String? = null,
+    /** Erster Befehl der Regel (Annotation `erster_schritt`), nicht jede hat einen. */
+    @SerialName("erster_schritt") val ersterSchritt: String? = null,
 ) {
     val istKritisch: Boolean get() = schwere == "critical" || schwere == "page"
 }

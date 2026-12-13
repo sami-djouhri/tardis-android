@@ -37,7 +37,7 @@
         { "id": "backups", "label": "Sicherungen", "web": "unterseite", "app": "ziel" },
         { "id": "sicherheit", "label": "Sicherheit", "web": "unterseite", "app": "ziel" },
         { "id": "heilung", "label": "Heilung", "web": "unterseite", "app": "ziel" },
-        { "id": "ereignisse", "label": "Ereignisse", "web": "unterseite", "app": "teil" },
+        { "id": "ereignisse", "label": "Verlauf", "web": "unterseite", "app": "teil" },
         { "id": "hausbus", "label": "Hausbus", "web": "unterseite", "app": "ziel" },
         { "id": "eingang", "label": "Eingang", "web": "unterseite", "app": "ziel" },
         { "id": "meldungen", "label": "Meldungen", "web": "unterseite", "app": "teil", "hinweis": "App: Glocke auf der Uebersicht, keine Betrieb-Kachel; nachtragen, sobald die App Betrieb erweitert" },

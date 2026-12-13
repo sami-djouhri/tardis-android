@@ -8,6 +8,8 @@ import de.djouhri.tardis.data.api.DashboardApi
 import de.djouhri.tardis.data.api.FreigabenApi
 import de.djouhri.tardis.data.api.MeldungenApi
 import de.djouhri.tardis.data.api.InboxApi
+import de.djouhri.tardis.data.api.BetriebApi
+import de.djouhri.tardis.data.api.TopologieApi
 import de.djouhri.tardis.data.api.OpsApi
 import de.djouhri.tardis.data.api.PairingApi
 import de.djouhri.tardis.data.api.VersionApi
@@ -45,4 +47,12 @@ object ApiModule {
     @Provides
     @Singleton
     fun provideMeldungenApi(retrofit: Retrofit): MeldungenApi = retrofit.create(MeldungenApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideBetriebApi(retrofit: Retrofit): BetriebApi = retrofit.create(BetriebApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideTopologieApi(retrofit: Retrofit): TopologieApi = retrofit.create(TopologieApi::class.java)
 }

@@ -205,4 +205,37 @@ class FreigabenLogikTest {
         assertTrue(FreigabenLogik.paketAbweichung(PaketAntwort(teile = listOf(teilB)), emptyList()) != null)
         assertTrue(FreigabenLogik.paketAbweichung(PaketAntwort(teile = listOf(teilB)), listOf(befehl.copy(inhalt = "anders"))) != null)
     }
+
+    @Test
+    fun auswahlUndProbeDannLaufImPaket() {
+        val text = "# probe: ja\necho p\n"
+        val sha = FreigabenLogik.sha256Hex(text)
+        val befehl = Befehl(id = "p", titel = "P", wirt = "host", sha256 = sha, inhalt = text)
+        val teilP = PaketTeil(art = "befehl", wirt = "host", titel = "P", id = "p", sha256 = sha,
+            zeile = FreigabeSchluessel.paketZeileBefehl("host", "p", sha), probeLauf = true,
+            zeileProbeLauf = FreigabeSchluessel.paketZeileBefehl("host", "p", sha, "probe-lauf"))
+        val teilD = PaketTeil(art = "deploy", wirt = "node1", titel = "tanko", projekt = "tanko", repo = "homelab/tanko",
+            commit = "abc123", zeile = FreigabeSchluessel.paketZeileDeploy("node1", "tanko", "homelab/tanko", "abc123"))
+        val p = PaketAntwort(teile = listOf(teilD, teilP))
+        val (alle, probe) = FreigabenLogik.vorauswahl(p)
+        assertEquals(2, alle.size)
+        assertEquals(setOf(teilP.zeile), probe)
+        // Vorauswahl: beide Teile, P als Probe dann Lauf
+        val voll = FreigabenLogik.paketAuswahl(p, alle, probe)
+        assertEquals(listOf("lauf", "probe-lauf"), voll.teile.map { it.modus })
+        assertTrue(voll.zeilen.contains("befehl wirt=host id=p sha256=$sha modus=probe-lauf"))
+        assertEquals("probe-lauf", voll.teile[1].eingabe().modus)
+        assertNull(FreigabenLogik.paketAbweichung(voll, listOf(befehl)))
+        // Nur der Deploy gewaehlt: der Befehl bleibt draussen
+        val nurDeploy = FreigabenLogik.paketAuswahl(p, setOf(teilD.zeile), probe)
+        assertEquals(listOf(teilD.zeile), nurDeploy.zeilen)
+        // Probe-Haken weg: reine Laufzeile
+        val ohneProbe = FreigabenLogik.paketAuswahl(p, alle, emptySet())
+        assertTrue(ohneProbe.zeilen.contains(teilP.zeile))
+        assertNull(FreigabenLogik.paketAbweichung(ohneProbe, listOf(befehl)))
+        // Nichts gewaehlt oder probe-lauf ohne Angebot: nicht unterschreiben
+        assertTrue(FreigabenLogik.paketAbweichung(FreigabenLogik.paketAuswahl(p, emptySet(), probe), listOf(befehl)) != null)
+        val ohneAngebot = PaketAntwort(teile = listOf(teilP.copy(probeLauf = false, modus = "probe-lauf")))
+        assertTrue(FreigabenLogik.paketAbweichung(ohneAngebot, listOf(befehl)) != null)
+    }
 }

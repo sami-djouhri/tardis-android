@@ -1,0 +1,4166 @@
+{
+ "buendel": [
+  {
+   "a": "alpha",
+   "anzahl": 6,
+   "arten": {
+    "auth": 1,
+    "depends": 2,
+    "zugang": 3
+   },
+   "b": "beta"
+  },
+  {
+   "a": "alpha",
+   "anzahl": 2,
+   "arten": {
+    "auth": 1,
+    "zugang": 1
+   },
+   "b": "gamma"
+  },
+  {
+   "a": "alpha",
+   "anzahl": 1,
+   "arten": {
+    "zugang": 1
+   },
+   "b": "zeta"
+  },
+  {
+   "a": "beta",
+   "anzahl": 2,
+   "arten": {
+    "data": 1,
+    "depends": 1
+   },
+   "b": "gamma"
+  }
+ ],
+ "inseln": [
+  {
+   "farbe": "#ffb000",
+   "mitte": [
+    34.4,
+    -21.4
+   ],
+   "umriss": [
+    [
+     -130.8,
+     -70.5
+    ],
+    [
+     -126.44,
+     -81.04
+    ],
+    [
+     -111.54,
+     -103.64
+    ],
+    [
+     -89.04,
+     -116.84
+    ],
+    [
+     8.36,
+     -172.04
+    ],
+    [
+     18.9,
+     -176.4
+    ],
+    [
+     47.2,
+     -181.9
+    ],
+    [
+     57.74,
+     -177.54
+    ],
+    [
+     82.64,
+     -164.34
+    ],
+    [
+     102.44,
+     -146.14
+    ],
+    [
+     199.64,
+     7.36
+    ],
+    [
+     204.0,
+     17.9
+    ],
+    [
+     209.1,
+     43.2
+    ],
+    [
+     200.4,
+     71.8
+    ],
+    [
+     196.04,
+     82.34
+    ],
+    [
+     175.14,
+     101.24
+    ],
+    [
+     164.6,
+     105.6
+    ],
+    [
+     1.2,
+     113.0
+    ],
+    [
+     -9.34,
+     108.64
+    ],
+    [
+     -34.44,
+     98.04
+    ],
+    [
+     -103.33,
+     8.73
+    ],
+    [
+     -125.34,
+     -30.16
+    ],
+    [
+     -129.7,
+     -40.7
+    ]
+   ],
+   "wirt": "alpha"
+  },
+  {
+   "farbe": "#c9a46a",
+   "mitte": [
+    -278.6,
+    269.9
+   ],
+   "umriss": [
+    [
+     -350.6,
+     323.9
+    ],
+    [
+     -341.8,
+     178.6
+    ],
+    [
+     -337.44,
+     168.06
+    ],
+    [
+     -323.14,
+     145.26
+    ],
+    [
+     -288.45,
+     115.95
+    ],
+    [
+     -277.5,
+     111.42
+    ],
+    [
+     -230.5,
+     130.8
+    ],
+    [
+     -218.97,
+     135.57
+    ],
+    [
+     -214.2,
+     147.1
+    ],
+    [
+     -202.48,
+     178.1
+    ],
+    [
+     -210.7,
+     358.0
+    ],
+    [
+     -215.06,
+     368.54
+    ],
+    [
+     -228.36,
+     389.74
+    ],
+    [
+     -252.56,
+     399.94
+    ],
+    [
+     -263.1,
+     404.3
+    ],
+    [
+     -292.6,
+     402.7
+    ],
+    [
+     -303.14,
+     398.34
+    ],
+    [
+     -326.74,
+     384.44
+    ],
+    [
+     -344.95,
+     360.25
+    ],
+    [
+     -349.48,
+     349.3
+    ]
+   ],
+   "wirt": "beta"
+  },
+  {
+   "farbe": "#e0702a",
+   "mitte": [
+    -569.8,
+    -129.5
+   ],
+   "umriss": [
+    [
+     -603.2,
+     -101.9
+    ],
+    [
+     -601.0,
+     -138.4
+    ],
+    [
+     -596.64,
+     -148.94
+    ],
+    [
+     -568.74,
+     -171.34
+    ],
+    [
+     -558.2,
+     -175.7
+    ],
+    [
+     -547.66,
+     -171.34
+    ],
+    [
+     -543.3,
+     -160.8
+    ],
+    [
+     -525.6,
+     -117.0
+    ],
+    [
+     -531.69,
+     -102.29
+    ],
+    [
+     -546.4,
+     -96.2
+    ],
+    [
+     -588.3,
+     -87.0
+    ],
+    [
+     -598.84,
+     -91.36
+    ]
+   ],
+   "wirt": "delta"
+  },
+  {
+   "farbe": "#e8b04a",
+   "mitte": [
+    533.8,
+    -331.4
+   ],
+   "umriss": [
+    [
+     494.3,
+     -349.1
+    ],
+    [
+     498.66,
+     -359.64
+    ],
+    [
+     509.2,
+     -364.0
+    ],
+    [
+     550.7,
+     -362.98
+    ],
+    [
+     564.83,
+     -357.13
+    ],
+    [
+     570.68,
+     -343.0
+    ],
+    [
+     556.3,
+     -302.0
+    ],
+    [
+     551.94,
+     -291.46
+    ],
+    [
+     541.4,
+     -287.1
+    ],
+    [
+     530.86,
+     -291.46
+    ],
+    [
+     498.66,
+     -338.56
+    ]
+   ],
+   "wirt": "epsilon"
+  },
+  {
+   "farbe": "#b88a3e",
+   "mitte": [
+    -156.4,
+    711.8
+   ],
+   "umriss": [
+    [
+     -196.4,
+     712.6
+    ],
+    [
+     -190.72,
+     698.88
+    ],
+    [
+     -177.0,
+     693.2
+    ],
+    [
+     -135.9,
+     696.0
+    ],
+    [
+     -125.36,
+     700.36
+    ],
+    [
+     -121.0,
+     710.9
+    ],
+    [
+     -125.36,
+     721.44
+    ],
+    [
+     -135.9,
+     725.8
+    ],
+    [
+     -177.0,
+     732.0
+    ],
+    [
+     -190.72,
+     726.32
+    ]
+   ],
+   "wirt": "eta"
+  },
+  {
+   "farbe": "#ff8a3d",
+   "mitte": [
+    24.6,
+    -463.4
+   ],
+   "umriss": [
+    [
+     -51.62,
+     -452.0
+    ],
+    [
+     -46.96,
+     -463.26
+    ],
+    [
+     -16.04,
+     -521.84
+    ],
+    [
+     -5.5,
+     -526.2
+    ],
+    [
+     28.7,
+     -527.5
+    ],
+    [
+     39.24,
+     -523.14
+    ],
+    [
+     137.92,
+     -456.82
+    ],
+    [
+     143.6,
+     -443.1
+    ],
+    [
+     137.92,
+     -429.38
+    ],
+    [
+     124.2,
+     -423.7
+    ],
+    [
+     27.0,
+     -402.72
+    ],
+    [
+     -5.2,
+     -397.6
+    ],
+    [
+     -16.73,
+     -402.37
+    ],
+    [
+     -46.96,
+     -440.74
+    ]
+   ],
+   "wirt": "gamma"
+  },
+  {
+   "farbe": "#a86a2a",
+   "mitte": [
+    306.0,
+    414.7
+   ],
+   "umriss": [
+    [
+     252.12,
+     371.0
+    ],
+    [
+     256.65,
+     360.05
+    ],
+    [
+     267.6,
+     355.52
+    ],
+    [
+     346.7,
+     387.6
+    ],
+    [
+     357.24,
+     391.96
+    ],
+    [
+     361.6,
+     402.5
+    ],
+    [
+     344.4,
+     445.0
+    ],
+    [
+     340.04,
+     455.54
+    ],
+    [
+     329.5,
+     459.9
+    ],
+    [
+     284.1,
+     462.6
+    ],
+    [
+     273.56,
+     458.24
+    ],
+    [
+     269.2,
+     447.7
+    ]
+   ],
+   "wirt": "zeta"
+  }
+ ],
+ "kanten": [
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a00",
+   "strich": [],
+   "von": "hub-proxy"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a01",
+   "strich": [],
+   "von": "hub-daten"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a02",
+   "strich": [],
+   "von": "hub-haus"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a03",
+   "strich": [],
+   "von": "alpha"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a04",
+   "strich": [],
+   "von": "hub-proxy"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a05",
+   "strich": [],
+   "von": "hub-daten"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a06",
+   "strich": [],
+   "von": "hub-haus"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a07",
+   "strich": [],
+   "von": "alpha"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a08",
+   "strich": [],
+   "von": "hub-proxy"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a09",
+   "strich": [],
+   "von": "hub-daten"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a10",
+   "strich": [],
+   "von": "hub-haus"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a11",
+   "strich": [],
+   "von": "alpha"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a12",
+   "strich": [],
+   "von": "hub-proxy"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a13",
+   "strich": [],
+   "von": "hub-daten"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a14",
+   "strich": [],
+   "von": "hub-haus"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a15",
+   "strich": [],
+   "von": "alpha"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a16",
+   "strich": [],
+   "von": "hub-proxy"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a17",
+   "strich": [],
+   "von": "hub-daten"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a18",
+   "strich": [],
+   "von": "hub-haus"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a19",
+   "strich": [],
+   "von": "alpha"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a20",
+   "strich": [],
+   "von": "hub-proxy"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a21",
+   "strich": [],
+   "von": "hub-daten"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a22",
+   "strich": [],
+   "von": "hub-haus"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a23",
+   "strich": [],
+   "von": "alpha"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a24",
+   "strich": [],
+   "von": "hub-proxy"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a25",
+   "strich": [],
+   "von": "hub-daten"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a26",
+   "strich": [],
+   "von": "hub-haus"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a27",
+   "strich": [],
+   "von": "alpha"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a28",
+   "strich": [],
+   "von": "hub-proxy"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a29",
+   "strich": [],
+   "von": "hub-daten"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a30",
+   "strich": [],
+   "von": "hub-haus"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a31",
+   "strich": [],
+   "von": "alpha"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a32",
+   "strich": [],
+   "von": "hub-proxy"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "dienst-a33",
+   "strich": [],
+   "von": "hub-daten"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b00",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b01",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b02",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b03",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b04",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b05",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b06",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b07",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b08",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b09",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b10",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b11",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b12",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b13",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b14",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b15",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b16",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b17",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b18",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b19",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b20",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "app-b21",
+   "strich": [],
+   "von": "hub-apps"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "ki-0",
+   "strich": [],
+   "von": "hub-ki"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "ki-1",
+   "strich": [],
+   "von": "hub-ki"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "ki-2",
+   "strich": [],
+   "von": "hub-ki"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "ki-3",
+   "strich": [],
+   "von": "hub-ki"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "ki-4",
+   "strich": [],
+   "von": "hub-ki"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "ki-5",
+   "strich": [],
+   "von": "hub-ki"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "delta-0",
+   "strich": [],
+   "von": "delta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "delta-1",
+   "strich": [],
+   "von": "delta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "delta-2",
+   "strich": [],
+   "von": "delta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "epsilon-0",
+   "strich": [],
+   "von": "epsilon"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "epsilon-1",
+   "strich": [],
+   "von": "epsilon"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "zeta-0",
+   "strich": [],
+   "von": "zeta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "zeta-1",
+   "strich": [],
+   "von": "zeta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "zeta-2",
+   "strich": [],
+   "von": "zeta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "zeta-3",
+   "strich": [],
+   "von": "zeta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "eta-0",
+   "strich": [],
+   "von": "eta"
+  },
+  {
+   "art": "gehoert",
+   "farbe": "edge-base",
+   "nach": "fremd-x",
+   "strich": [],
+   "von": "beta"
+  },
+  {
+   "art": "depends",
+   "beleg_text": "gepflegt in der control-map",
+   "farbe": "muted",
+   "nach": "dienst-a05",
+   "strich": [],
+   "von": "dienst-a01"
+  },
+  {
+   "art": "depends",
+   "beleg_text": "gepflegt in der control-map",
+   "farbe": "muted",
+   "nach": "dienst-a05",
+   "strich": [],
+   "von": "dienst-a02"
+  },
+  {
+   "art": "depends",
+   "beleg_text": "gepflegt in der control-map",
+   "farbe": "muted",
+   "nach": "dienst-a01",
+   "strich": [],
+   "von": "dienst-a03"
+  },
+  {
+   "art": "depends",
+   "beleg_text": "gepflegt in der control-map",
+   "farbe": "muted",
+   "nach": "dienst-a01",
+   "strich": [],
+   "von": "app-b03"
+  },
+  {
+   "art": "depends",
+   "beleg_text": "gepflegt in der control-map",
+   "farbe": "muted",
+   "nach": "dienst-a02",
+   "strich": [],
+   "von": "app-b04"
+  },
+  {
+   "art": "depends",
+   "beleg_text": "gepflegt in der control-map",
+   "farbe": "muted",
+   "nach": "app-b04",
+   "strich": [],
+   "von": "app-b05"
+  },
+  {
+   "art": "depends",
+   "beleg_text": "gepflegt in der control-map",
+   "farbe": "muted",
+   "nach": "ki-0",
+   "strich": [],
+   "von": "ki-1"
+  },
+  {
+   "art": "depends",
+   "beleg_text": "gepflegt in der control-map",
+   "farbe": "muted",
+   "nach": "ki-1",
+   "strich": [],
+   "von": "app-b07"
+  },
+  {
+   "art": "public",
+   "farbe": "accent",
+   "nach": "app-b01",
+   "strich": [],
+   "von": "cloudflare"
+  },
+  {
+   "art": "public",
+   "farbe": "accent",
+   "nach": "app-b02",
+   "strich": [],
+   "von": "cloudflare"
+  },
+  {
+   "art": "public",
+   "farbe": "accent",
+   "nach": "vps",
+   "strich": [],
+   "von": "internet"
+  },
+  {
+   "art": "public",
+   "farbe": "accent",
+   "nach": "cloudflare",
+   "strich": [],
+   "von": "internet"
+  },
+  {
+   "art": "backup",
+   "farbe": "accent",
+   "nach": "hetzner",
+   "strich": [
+    6,
+    5
+   ],
+   "von": "alpha"
+  },
+  {
+   "art": "backup",
+   "farbe": "accent",
+   "nach": "hetzner",
+   "strich": [
+    6,
+    5
+   ],
+   "von": "beta"
+  },
+  {
+   "art": "backup",
+   "farbe": "accent",
+   "nach": "hetzner",
+   "strich": [
+    6,
+    5
+   ],
+   "von": "gamma"
+  },
+  {
+   "art": "backup",
+   "farbe": "accent",
+   "nach": "hetzner",
+   "strich": [
+    6,
+    5
+   ],
+   "von": "delta"
+  },
+  {
+   "art": "event",
+   "farbe": "warn",
+   "nach": "hub-haus",
+   "strich": [
+    7,
+    3,
+    1.5,
+    3
+   ],
+   "von": "dienst-a00"
+  },
+  {
+   "art": "data",
+   "farbe": "info",
+   "nach": "ki-2",
+   "strich": [],
+   "von": "app-b06"
+  },
+  {
+   "art": "zugang",
+   "farbe": "ok",
+   "nach": "dienst-a01",
+   "strich": [
+    5,
+    3
+   ],
+   "von": "dienst-a10"
+  },
+  {
+   "art": "zugang",
+   "farbe": "ok",
+   "nach": "dienst-a02",
+   "strich": [
+    5,
+    3
+   ],
+   "von": "dienst-a10"
+  },
+  {
+   "art": "zugang",
+   "farbe": "ok",
+   "nach": "app-b01",
+   "strich": [
+    5,
+    3
+   ],
+   "von": "dienst-a10"
+  },
+  {
+   "art": "zugang",
+   "farbe": "ok",
+   "nach": "app-b03",
+   "strich": [
+    5,
+    3
+   ],
+   "von": "dienst-a10"
+  },
+  {
+   "art": "zugang",
+   "farbe": "ok",
+   "nach": "app-b05",
+   "strich": [
+    5,
+    3
+   ],
+   "von": "dienst-a10"
+  },
+  {
+   "art": "zugang",
+   "farbe": "ok",
+   "nach": "ki-0",
+   "strich": [
+    5,
+    3
+   ],
+   "von": "dienst-a10"
+  },
+  {
+   "art": "zugang",
+   "farbe": "ok",
+   "nach": "zeta-1",
+   "strich": [
+    5,
+    3
+   ],
+   "von": "dienst-a10"
+  },
+  {
+   "art": "auth",
+   "farbe": "warn",
+   "nach": "dienst-a14",
+   "strich": [
+    1.5,
+    3
+   ],
+   "von": "dienst-a01"
+  },
+  {
+   "art": "auth",
+   "farbe": "warn",
+   "nach": "dienst-a14",
+   "strich": [
+    1.5,
+    3
+   ],
+   "von": "app-b03"
+  },
+  {
+   "art": "auth",
+   "farbe": "warn",
+   "nach": "dienst-a14",
+   "strich": [
+    1.5,
+    3
+   ],
+   "von": "ki-0"
+  }
+ ],
+ "knoten": [
+  {
+   "art": "host",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "Steuerung",
+   "hinweis": "10.99.0.1 · Steuerung · 60°C · CPU 25% · RAM 39% · 34 Services",
+   "id": "alpha",
+   "label": "alpha",
+   "meta": {
+    "CPU": "25%",
+    "Container": "34",
+    "Disk": "35%",
+    "Härtung": "32/34 (94%)",
+    "IP": "10.99.0.1",
+    "RAM": "39%",
+    "Rolle": "Steuerung",
+    "Services": "34",
+    "Status": "online",
+    "Temperatur": "60°C"
+   },
+   "r": 12.2,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "temp": 60,
+   "ton": "ok",
+   "x": 144.9,
+   "y": 45.8
+  },
+  {
+   "art": "host",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "Apps",
+   "hinweis": "10.99.0.2 · Apps · 57°C · CPU 8% · RAM 29% · 22 Services",
+   "id": "beta",
+   "label": "beta",
+   "meta": {
+    "CPU": "8%",
+    "Container": "22",
+    "Disk": "62%",
+    "Härtung": "20/22 (91%)",
+    "IP": "10.99.0.2",
+    "RAM": "29%",
+    "Rolle": "Apps",
+    "Services": "22",
+    "Status": "online",
+    "Temperatur": "57°C"
+   },
+   "r": 13.05,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "temp": 57,
+   "ton": "ok",
+   "x": -274.1,
+   "y": 341.6
+  },
+  {
+   "art": "host",
+   "farbe": "#ff8a3d",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "Rechnen",
+   "hinweis": "10.99.0.3 · Rechnen · 41°C · CPU 11% · RAM 66% · 6 Services",
+   "id": "gamma",
+   "label": "gamma",
+   "meta": {
+    "CPU": "11%",
+    "Container": "6",
+    "Disk": "47%",
+    "Härtung": "4/6 (67%)",
+    "IP": "10.99.0.3",
+    "RAM": "66%",
+    "Rolle": "Rechnen",
+    "Services": "6",
+    "Status": "online",
+    "Temperatur": "41°C"
+   },
+   "r": 9.4,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "temp": 41,
+   "ton": "ok",
+   "x": 124.2,
+   "y": -443.1
+  },
+  {
+   "art": "host",
+   "farbe": "#e0702a",
+   "form": "kreis",
+   "grob": "auffaellig",
+   "grund": "Härtung 1/3",
+   "gruppe": "Knoten 1",
+   "hinweis": "10.99.0.4 · Knoten 1 · 42°C · CPU 37% · RAM 47% · 3 Services",
+   "id": "delta",
+   "label": "delta",
+   "meta": {
+    "CPU": "37%",
+    "Container": "3",
+    "Disk": "12%",
+    "Härtung": "1/3 (33%)",
+    "IP": "10.99.0.4",
+    "RAM": "47%",
+    "Rolle": "Knoten 1",
+    "Services": "3",
+    "Status": "online",
+    "Temperatur": "42°C"
+   },
+   "r": 10.8,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "warn-soft",
+    "kontur": "warn",
+    "strich": []
+   },
+   "temp": 42,
+   "ton": "warn",
+   "x": -546.4,
+   "y": -117.0
+  },
+  {
+   "art": "host",
+   "farbe": "#e8b04a",
+   "form": "kreis",
+   "grob": "auffaellig",
+   "grund": "Härtung 0/2",
+   "gruppe": "Knoten 2",
+   "hinweis": "10.99.0.5 · Knoten 2 · 47°C · CPU 32% · RAM 73% · 2 Services",
+   "id": "epsilon",
+   "label": "epsilon",
+   "meta": {
+    "CPU": "32%",
+    "Container": "2",
+    "Disk": "14%",
+    "Härtung": "0/2 (0%)",
+    "IP": "10.99.0.5",
+    "RAM": "73%",
+    "Rolle": "Knoten 2",
+    "Services": "2",
+    "Status": "online",
+    "Temperatur": "47°C"
+   },
+   "r": 9.98,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "warn-soft",
+    "kontur": "warn",
+    "strich": []
+   },
+   "temp": 47,
+   "ton": "warn",
+   "x": 550.7,
+   "y": -343.0
+  },
+  {
+   "art": "host",
+   "farbe": "#a86a2a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "Knoten 3",
+   "hinweis": "10.99.0.6 · Knoten 3 · 66°C · CPU 10% · RAM 74% · 4 Services",
+   "id": "zeta",
+   "label": "zeta",
+   "meta": {
+    "CPU": "10%",
+    "Container": "4",
+    "Disk": "13%",
+    "Härtung": "2/4 (50%)",
+    "IP": "10.99.0.6",
+    "RAM": "74%",
+    "Rolle": "Knoten 3",
+    "Services": "4",
+    "Status": "online",
+    "Temperatur": "66°C"
+   },
+   "r": 10.8,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "temp": 66,
+   "ton": "ok",
+   "x": 302.2,
+   "y": 407.5
+  },
+  {
+   "art": "host",
+   "farbe": "#b88a3e",
+   "form": "kreis",
+   "grob": "aus",
+   "grund": "nicht erreichbar, Härtung 0/1",
+   "gruppe": "Gast",
+   "hinweis": "10.99.0.7 · Gast · 47°C · CPU 41% · RAM 35% · 1 Services",
+   "id": "eta",
+   "label": "eta",
+   "meta": {
+    "CPU": "41%",
+    "Container": "1",
+    "Disk": "70%",
+    "Härtung": "0/1 (0%)",
+    "IP": "10.99.0.7",
+    "RAM": "35%",
+    "Rolle": "Gast",
+    "Services": "1",
+    "Status": "offline",
+    "Temperatur": "47°C"
+   },
+   "r": 9.4,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "bad-soft",
+    "kontur": "bad",
+    "strich": []
+   },
+   "temp": 47,
+   "ton": "bad",
+   "x": -177.0,
+   "y": 712.6
+  },
+  {
+   "art": "external",
+   "form": "rundquadrat",
+   "grob": "laeuft",
+   "gruppe": "external",
+   "hinweis": "Internet",
+   "id": "internet",
+   "label": "Internet",
+   "meta": {
+    "Rolle": "Internet"
+   },
+   "r": 7.98,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "accent-soft",
+    "kontur": "accent",
+    "strich": []
+   },
+   "ton": "ok",
+   "x": -183.1,
+   "y": -258.1
+  },
+  {
+   "art": "external",
+   "form": "rundquadrat",
+   "grob": "laeuft",
+   "gruppe": "external",
+   "hinweis": "Off-Site-Sicherung · erreichbar · Backup 6h",
+   "id": "hetzner",
+   "label": "Hetzner SB",
+   "meta": {
+    "Backup-Alter": "6 h",
+    "Rolle": "Off-Site-Sicherung",
+    "Status": "erreichbar"
+   },
+   "r": 8.8,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "accent-soft",
+    "kontur": "accent",
+    "strich": []
+   },
+   "ton": "ok",
+   "x": 124.3,
+   "y": 209.3
+  },
+  {
+   "art": "external",
+   "form": "rundquadrat",
+   "grob": "laeuft",
+   "gruppe": "external",
+   "hinweis": "DMZ · erreichbar · 18 ms",
+   "id": "vps",
+   "label": "vps",
+   "meta": {
+    "Dienste": "web, mail",
+    "Latenz": "18 ms",
+    "Rolle": "DMZ",
+    "Status": "erreichbar"
+   },
+   "r": 7.4,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "accent-soft",
+    "kontur": "accent",
+    "strich": []
+   },
+   "ton": "ok",
+   "x": -294.7,
+   "y": -149.3
+  },
+  {
+   "art": "cluster",
+   "farbe": "#ffb000",
+   "form": "sechseck",
+   "gruppe": "hub",
+   "hinweis": "9 Dienste: 9 laufen · Eingang",
+   "id": "hub-proxy",
+   "label": "Proxy",
+   "r": 8.7,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "surface-elev",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 44.0,
+   "y": -116.0
+  },
+  {
+   "art": "cluster",
+   "farbe": "#ffb000",
+   "form": "sechseck",
+   "gruppe": "hub",
+   "hinweis": "9 Dienste: 2 gestört, 7 laufen",
+   "id": "hub-daten",
+   "label": "Daten",
+   "r": 8.7,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "bad-soft",
+    "kontur": "bad",
+    "strich": []
+   },
+   "ton": "bad",
+   "wirt": "alpha",
+   "x": 6.2,
+   "y": 46.2
+  },
+  {
+   "art": "cluster",
+   "farbe": "#ffb000",
+   "form": "sechseck",
+   "gruppe": "hub",
+   "hinweis": "8 Dienste: 8 laufen",
+   "id": "hub-haus",
+   "label": "Haus",
+   "r": 8.7,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "surface-elev",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -66.3,
+   "y": -52.1
+  },
+  {
+   "art": "cluster",
+   "farbe": "#c9a46a",
+   "form": "sechseck",
+   "gruppe": "hub",
+   "hinweis": "11 Dienste: 11 laufen",
+   "id": "hub-apps",
+   "label": "Apps",
+   "r": 9.14,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "surface-elev",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -270.8,
+   "y": 182.7
+  },
+  {
+   "art": "cluster",
+   "farbe": "#ff8a3d",
+   "form": "sechseck",
+   "gruppe": "hub",
+   "hinweis": "6 Dienste: 6 laufen",
+   "id": "hub-ki",
+   "label": "KI",
+   "r": 7.93,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "surface-elev",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "gamma",
+   "x": 10.4,
+   "y": -464.9
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a00",
+   "label": "dienst-a00",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-proxy",
+    "Live": "running",
+    "container": "dienst-a00"
+   },
+   "r": 5.48,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -10.4,
+   "y": -89.5,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "betroffen_durch": [
+    "dienst-a05"
+   ],
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a01",
+   "kette": {
+    "betroffen": [
+     "dienst-a03",
+     "app-b03"
+    ],
+    "betroffen_weiter": [],
+    "braucht": [
+     "dienst-a05"
+    ],
+    "braucht_weiter": []
+   },
+   "label": "dienst-a01",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-daten",
+    "Live": "running",
+    "container": "dienst-a01"
+   },
+   "r": 6.93,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -0.9,
+   "y": -0.3,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "betroffen_durch": [
+    "dienst-a05"
+   ],
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a02",
+   "kette": {
+    "betroffen": [
+     "app-b04"
+    ],
+    "betroffen_weiter": [
+     "app-b05"
+    ],
+    "braucht": [
+     "dienst-a05"
+    ],
+    "braucht_weiter": []
+   },
+   "label": "dienst-a02",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-haus",
+    "Live": "running",
+    "container": "dienst-a02"
+   },
+   "r": 6.3,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -91.8,
+   "y": -2.8,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "betroffen_durch": [
+    "dienst-a05"
+   ],
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a03",
+   "kette": {
+    "betroffen": [],
+    "betroffen_weiter": [],
+    "braucht": [
+     "dienst-a01"
+    ],
+    "braucht_weiter": [
+     "dienst-a05"
+    ]
+   },
+   "label": "dienst-a03",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Live": "running",
+    "container": "dienst-a03"
+   },
+   "r": 5.48,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 89.8,
+   "y": 19.5,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a04",
+   "label": "dienst-a04",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-proxy",
+    "Live": "running",
+    "container": "dienst-a04"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 89.5,
+   "y": -89.3,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "aus",
+   "gruppe": "service",
+   "hinweis": "gestört",
+   "id": "dienst-a05",
+   "kette": {
+    "betroffen": [
+     "dienst-a01",
+     "dienst-a02"
+    ],
+    "betroffen_weiter": [
+     "dienst-a03",
+     "app-b03",
+     "app-b04",
+     "app-b05"
+    ],
+    "braucht": [],
+    "braucht_weiter": []
+   },
+   "label": "dienst-a05",
+   "live_status": "exited",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-daten",
+    "Live": "exited",
+    "container": "dienst-a05"
+   },
+   "r": 5.92,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "bad",
+    "kontur": "bad",
+    "strich": []
+   },
+   "ton": "bad",
+   "wirt": "alpha",
+   "x": -41.1,
+   "y": 31.2,
+   "zustand": "gestoert"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a06",
+   "label": "dienst-a06",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-haus",
+    "Live": "running",
+    "container": "dienst-a06"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -101.0,
+   "y": -93.1,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a07",
+   "label": "dienst-a07",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Live": "running",
+    "container": "dienst-a07"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 131.9,
+   "y": 89.8,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a08",
+   "label": "dienst-a08",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-proxy",
+    "Live": "running",
+    "container": "dienst-a08"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 47.2,
+   "y": -167.0,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "aus",
+   "gruppe": "service",
+   "hinweis": "gestört",
+   "id": "dienst-a09",
+   "label": "dienst-a09",
+   "live_status": "missing",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-daten",
+    "Live": "missing",
+    "container": "dienst-a09"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "bad",
+    "kontur": "bad",
+    "strich": []
+   },
+   "ton": "bad",
+   "wirt": "alpha",
+   "x": 54.2,
+   "y": 51.0,
+   "zustand": "gestoert"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a10",
+   "label": "dienst-a10",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-haus",
+    "Live": "running",
+    "container": "dienst-a10"
+   },
+   "r": 7.46,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -51.9,
+   "y": -7.6,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a11",
+   "label": "dienst-a11",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Live": "running",
+    "container": "dienst-a11"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 194.2,
+   "y": 43.2,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a12",
+   "label": "dienst-a12",
+   "live_status": "running",
+   "meta": {
+    "Erwartet": "manual",
+    "Host": "alpha",
+    "Hub": "hub-proxy",
+    "Live": "running",
+    "container": "dienst-a12"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 63.0,
+   "y": -74.0,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a13",
+   "label": "dienst-a13",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-daten",
+    "Live": "running",
+    "container": "dienst-a13"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -23.9,
+   "y": 87.5,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a14",
+   "label": "dienst-a14",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-haus",
+    "Live": "running",
+    "container": "dienst-a14"
+   },
+   "r": 6.3,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -20.9,
+   "y": -45.8,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a15",
+   "label": "dienst-a15",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Live": "running",
+    "container": "dienst-a15"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 138.3,
+   "y": 1.5,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a16",
+   "label": "dienst-a16",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-proxy",
+    "Live": "running",
+    "container": "dienst-a16"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 72.1,
+   "y": -153.8,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a17",
+   "label": "dienst-a17",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-daten",
+    "Live": "running",
+    "container": "dienst-a17"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 47.3,
+   "y": 79.2,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a18",
+   "label": "dienst-a18",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-haus",
+    "Live": "running",
+    "container": "dienst-a18"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -115.9,
+   "y": -70.5,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a19",
+   "label": "dienst-a19",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Live": "running",
+    "container": "dienst-a19"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 185.5,
+   "y": 71.8,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a20",
+   "label": "dienst-a20",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-proxy",
+    "Live": "running",
+    "container": "dienst-a20"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 18.9,
+   "y": -161.5,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a21",
+   "label": "dienst-a21",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-daten",
+    "Live": "running",
+    "container": "dienst-a21"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -38.4,
+   "y": 64.0,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a22",
+   "label": "dienst-a22",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-haus",
+    "Live": "running",
+    "container": "dienst-a22"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -52.4,
+   "y": -100.1,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a23",
+   "label": "dienst-a23",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Live": "running",
+    "container": "dienst-a23"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 189.1,
+   "y": 17.9,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a24",
+   "label": "dienst-a24",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-proxy",
+    "Live": "running",
+    "container": "dienst-a24"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 91.9,
+   "y": -135.6,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a25",
+   "label": "dienst-a25",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-daten",
+    "Live": "running",
+    "container": "dienst-a25"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 26.8,
+   "y": 95.5,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a26",
+   "label": "dienst-a26",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-haus",
+    "Live": "running",
+    "container": "dienst-a26"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -78.5,
+   "y": -106.3,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a27",
+   "label": "dienst-a27",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Live": "running",
+    "container": "dienst-a27"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 164.6,
+   "y": 90.7,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a28",
+   "label": "dienst-a28",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-proxy",
+    "Live": "running",
+    "container": "dienst-a28"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 3.4,
+   "y": -137.9,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a29",
+   "label": "dienst-a29",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-daten",
+    "Live": "running",
+    "container": "dienst-a29"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 41.3,
+   "y": 12.9,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a30",
+   "label": "dienst-a30",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-haus",
+    "Live": "running",
+    "container": "dienst-a30"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": -114.8,
+   "y": -40.7,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a31",
+   "label": "dienst-a31",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Live": "running",
+    "container": "dienst-a31"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 168.3,
+   "y": -0.1,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a32",
+   "label": "dienst-a32",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-proxy",
+    "Live": "running",
+    "container": "dienst-a32"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 100.7,
+   "y": -113.3,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ffb000",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "dienst-a33",
+   "label": "dienst-a33",
+   "live_status": "running",
+   "meta": {
+    "Host": "alpha",
+    "Hub": "hub-daten",
+    "Live": "running",
+    "container": "dienst-a33"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "alpha",
+   "x": 1.2,
+   "y": 98.1,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b00",
+   "label": "app-b00",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b00"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -320.8,
+   "y": 303.0,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b01",
+   "label": "app-b01",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b01"
+   },
+   "r": 5.92,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -218.4,
+   "y": 178.1,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b02",
+   "label": "app-b02",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b02"
+   },
+   "r": 5.48,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -334.0,
+   "y": 349.3,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "betroffen_durch": [
+    "dienst-a05"
+   ],
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b03",
+   "kette": {
+    "betroffen": [],
+    "betroffen_weiter": [],
+    "braucht": [
+     "dienst-a01"
+    ],
+    "braucht_weiter": [
+     "dienst-a05"
+    ]
+   },
+   "label": "app-b03",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b03"
+   },
+   "r": 6.3,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -230.5,
+   "y": 147.1,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "betroffen_durch": [
+    "dienst-a05"
+   ],
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b04",
+   "kette": {
+    "betroffen": [
+     "app-b05"
+    ],
+    "betroffen_weiter": [],
+    "braucht": [
+     "dienst-a02"
+    ],
+    "braucht_weiter": [
+     "dienst-a05"
+    ]
+   },
+   "label": "app-b04",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b04"
+   },
+   "r": 5.92,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -271.6,
+   "y": 289.2,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "betroffen_durch": [
+    "dienst-a05"
+   ],
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b05",
+   "kette": {
+    "betroffen": [],
+    "betroffen_weiter": [],
+    "braucht": [
+     "app-b04"
+    ],
+    "braucht_weiter": [
+     "dienst-a02",
+     "dienst-a05"
+    ]
+   },
+   "label": "app-b05",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b05"
+   },
+   "r": 5.92,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -300.7,
+   "y": 224.7,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b06",
+   "label": "app-b06",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b06"
+   },
+   "r": 5.48,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -226.8,
+   "y": 309.2,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b07",
+   "kette": {
+    "betroffen": [],
+    "betroffen_weiter": [],
+    "braucht": [
+     "ki-1"
+    ],
+    "braucht_weiter": [
+     "ki-0"
+    ]
+   },
+   "label": "app-b07",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b07"
+   },
+   "r": 5.48,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -277.5,
+   "y": 126.9,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b08",
+   "label": "app-b08",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b08"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -300.9,
+   "y": 306.4,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b09",
+   "label": "app-b09",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b09"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -253.4,
+   "y": 231.2,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b10",
+   "label": "app-b10",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b10"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -316.2,
+   "y": 373.9,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b11",
+   "label": "app-b11",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b11"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -223.1,
+   "y": 207.6,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b12",
+   "label": "app-b12",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b12"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -263.1,
+   "y": 389.4,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b13",
+   "label": "app-b13",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b13"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -324.9,
+   "y": 203.7,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b14",
+   "label": "app-b14",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b14"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -225.6,
+   "y": 358.0,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b15",
+   "label": "app-b15",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b15"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -312.6,
+   "y": 155.8,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b16",
+   "label": "app-b16",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b16"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -314.9,
+   "y": 339.1,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b17",
+   "label": "app-b17",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b17"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -280.5,
+   "y": 231.3,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b18",
+   "label": "app-b18",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b18"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -335.7,
+   "y": 323.9,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b19",
+   "label": "app-b19",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b19"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -229.8,
+   "y": 229.2,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b20",
+   "label": "app-b20",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Live": "running",
+    "container": "app-b20"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -292.6,
+   "y": 387.8,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "app-b21",
+   "label": "app-b21",
+   "live_status": "running",
+   "meta": {
+    "Host": "beta",
+    "Hub": "hub-apps",
+    "Live": "running",
+    "container": "app-b21"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "beta",
+   "x": -326.9,
+   "y": 178.6,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ff8a3d",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "ki-0",
+   "kette": {
+    "betroffen": [
+     "ki-1"
+    ],
+    "betroffen_weiter": [
+     "app-b07"
+    ],
+    "braucht": [],
+    "braucht_weiter": []
+   },
+   "label": "ki-0",
+   "live_status": "running",
+   "meta": {
+    "Host": "gamma",
+    "Hub": "hub-ki",
+    "Live": "running",
+    "container": "ki-0"
+   },
+   "r": 6.3,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "gamma",
+   "x": -5.2,
+   "y": -413.9,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ff8a3d",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "ki-1",
+   "kette": {
+    "betroffen": [
+     "app-b07"
+    ],
+    "betroffen_weiter": [],
+    "braucht": [
+     "ki-0"
+    ],
+    "braucht_weiter": []
+   },
+   "label": "ki-1",
+   "live_status": "running",
+   "meta": {
+    "Host": "gamma",
+    "Hub": "hub-ki",
+    "Live": "running",
+    "container": "ki-1"
+   },
+   "r": 5.92,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "gamma",
+   "x": -35.7,
+   "y": -452.0,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ff8a3d",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "ki-2",
+   "label": "ki-2",
+   "live_status": "running",
+   "meta": {
+    "Host": "gamma",
+    "Hub": "hub-ki",
+    "Live": "running",
+    "container": "ki-2"
+   },
+   "r": 5.48,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "gamma",
+   "x": 27.0,
+   "y": -418.2,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ff8a3d",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "ki-3",
+   "label": "ki-3",
+   "live_status": "running",
+   "meta": {
+    "Host": "gamma",
+    "Hub": "hub-ki",
+    "Live": "running",
+    "container": "ki-3"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "gamma",
+   "x": -5.5,
+   "y": -511.3,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ff8a3d",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "ki-4",
+   "label": "ki-4",
+   "live_status": "running",
+   "meta": {
+    "Host": "gamma",
+    "Hub": "hub-ki",
+    "Live": "running",
+    "container": "ki-4"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "gamma",
+   "x": 28.7,
+   "y": -512.6,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#ff8a3d",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "ki-5",
+   "label": "ki-5",
+   "live_status": "running",
+   "meta": {
+    "Host": "gamma",
+    "Hub": "hub-ki",
+    "Live": "running",
+    "container": "ki-5"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "gamma",
+   "x": 52.7,
+   "y": -491.4,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#e0702a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "delta-0",
+   "label": "delta-0",
+   "live_status": "running",
+   "meta": {
+    "Host": "delta",
+    "Live": "running",
+    "container": "delta-0"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "delta",
+   "x": -586.1,
+   "y": -138.4,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#e0702a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "delta-1",
+   "label": "delta-1",
+   "live_status": "running",
+   "meta": {
+    "Host": "delta",
+    "Live": "running",
+    "container": "delta-1"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "delta",
+   "x": -558.2,
+   "y": -160.8,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#e0702a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "delta-2",
+   "label": "delta-2",
+   "live_status": "running",
+   "meta": {
+    "Host": "delta",
+    "Live": "running",
+    "container": "delta-2"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "delta",
+   "x": -588.3,
+   "y": -101.9,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#e8b04a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "epsilon-0",
+   "label": "epsilon-0",
+   "live_status": "running",
+   "meta": {
+    "Host": "epsilon",
+    "Live": "running",
+    "container": "epsilon-0"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "epsilon",
+   "x": 509.2,
+   "y": -349.1,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#e8b04a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "epsilon-1",
+   "label": "epsilon-1",
+   "live_status": "running",
+   "meta": {
+    "Host": "epsilon",
+    "Live": "running",
+    "container": "epsilon-1"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "epsilon",
+   "x": 541.4,
+   "y": -302.0,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#a86a2a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "zeta-0",
+   "label": "zeta-0",
+   "live_status": "running",
+   "meta": {
+    "Host": "zeta",
+    "Live": "running",
+    "container": "zeta-0"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "zeta",
+   "x": 329.5,
+   "y": 445.0,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#a86a2a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "zeta-1",
+   "label": "zeta-1",
+   "live_status": "running",
+   "meta": {
+    "Host": "zeta",
+    "Live": "running",
+    "container": "zeta-1"
+   },
+   "r": 5.48,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "zeta",
+   "x": 267.6,
+   "y": 371.0,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#a86a2a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "zeta-2",
+   "label": "zeta-2",
+   "live_status": "running",
+   "meta": {
+    "Host": "zeta",
+    "Live": "running",
+    "container": "zeta-2"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "zeta",
+   "x": 346.7,
+   "y": 402.5,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#a86a2a",
+   "form": "kreis",
+   "grob": "laeuft",
+   "gruppe": "service",
+   "hinweis": "läuft",
+   "id": "zeta-3",
+   "label": "zeta-3",
+   "live_status": "running",
+   "meta": {
+    "Host": "zeta",
+    "Live": "running",
+    "container": "zeta-3"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "basis",
+    "kontur": "basis",
+    "strich": []
+   },
+   "ton": "ok",
+   "wirt": "zeta",
+   "x": 284.1,
+   "y": 447.7,
+   "zustand": "laeuft"
+  },
+  {
+   "art": "container",
+   "farbe": "#b88a3e",
+   "form": "kreis",
+   "grob": "unbekannt",
+   "gruppe": "service",
+   "hinweis": "ungemessen",
+   "id": "eta-0",
+   "label": "eta-0",
+   "meta": {
+    "Host": "eta",
+    "container": "eta-0"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 0.8,
+    "fuellung": "surface-2",
+    "kontur": "muted",
+    "strich": [
+     1,
+     2
+    ]
+   },
+   "ton": "unknown",
+   "wirt": "eta",
+   "x": -135.9,
+   "y": 710.9,
+   "zustand": "ungemessen"
+  },
+  {
+   "art": "container",
+   "farbe": "#c9a46a",
+   "form": "kreis",
+   "ghost": true,
+   "grob": "laeuft",
+   "gruppe": "ghost",
+   "hinweis": "nicht geführt",
+   "id": "fremd-x",
+   "label": "fremd-x",
+   "live_status": "running",
+   "meta": {
+    "Drift": "nicht geführt: läuft, fehlt in der control-map",
+    "Host": "beta",
+    "Live": "running"
+   },
+   "r": 4.9,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "warn-soft",
+    "kontur": "warn",
+    "strich": [
+     3,
+     2
+    ]
+   },
+   "ton": "warn",
+   "wirt": "beta",
+   "x": -238.9,
+   "y": 379.2,
+   "zustand": "nicht_gefuehrt"
+  },
+  {
+   "art": "external",
+   "form": "rundquadrat",
+   "grob": "laeuft",
+   "gruppe": "public",
+   "hinweis": "Öffentlicher Eingang (HTTPS, WAF, Tunnel)",
+   "id": "cloudflare",
+   "label": "Cloudflare",
+   "r": 8.42,
+   "stil": {
+    "deckkraft": 1,
+    "fuellung": "accent-soft",
+    "kontur": "accent",
+    "strich": []
+   },
+   "ton": "ok",
+   "x": -249.8,
+   "y": -168.6
+  }
+ ],
+ "kontext": {
+  "fokus": [
+   "Beispiel-Fokus eins",
+   "Zweiter Fokus"
+  ],
+  "kennzahlen": {
+   "backup_stale_hosts": [],
+   "backup_worst_age_h": 6,
+   "externals_online": 2,
+   "externals_total": 2,
+   "ghosts": 1,
+   "health_score": 82,
+   "hosts_online": 6,
+   "hosts_total": 7,
+   "hot_hosts": [],
+   "missing": 1,
+   "running": 68
+  },
+  "wirte": [
+   {
+    "container_count": 34,
+    "hardened_count": 32,
+    "id": "alpha",
+    "ip": "10.99.0.1",
+    "role": "Steuerung"
+   },
+   {
+    "container_count": 22,
+    "hardened_count": 20,
+    "id": "beta",
+    "ip": "10.99.0.2",
+    "role": "Apps"
+   },
+   {
+    "container_count": 6,
+    "hardened_count": 4,
+    "id": "gamma",
+    "ip": "10.99.0.3",
+    "role": "Rechnen"
+   },
+   {
+    "container_count": 3,
+    "hardened_count": 1,
+    "id": "delta",
+    "ip": "10.99.0.4",
+    "role": "Knoten 1"
+   },
+   {
+    "container_count": 2,
+    "hardened_count": 0,
+    "id": "epsilon",
+    "ip": "10.99.0.5",
+    "role": "Knoten 2"
+   },
+   {
+    "container_count": 4,
+    "hardened_count": 2,
+    "id": "zeta",
+    "ip": "10.99.0.6",
+    "role": "Knoten 3"
+   },
+   {
+    "container_count": 1,
+    "hardened_count": 0,
+    "id": "eta",
+    "ip": "10.99.0.7",
+    "role": "Gast"
+   }
+  ],
+  "zonen": {
+   "cc-core": {
+    "members": [
+     "dienst-a00"
+    ]
+   }
+  }
+ },
+ "layout_fertig": true,
+ "legende": {
+  "kanten": {
+   "auth": {
+    "farbe": "warn",
+    "strich": [
+     1.5,
+     3
+    ],
+    "wort": "Anmeldung"
+   },
+   "backup": {
+    "farbe": "accent",
+    "strich": [
+     6,
+     5
+    ],
+    "wort": "Sicherung außer Haus"
+   },
+   "data": {
+    "farbe": "info",
+    "strich": [],
+    "wort": "Daten / Aufruf"
+   },
+   "depends": {
+    "farbe": "muted",
+    "strich": [],
+    "wort": "braucht (Abhängigkeit)"
+   },
+   "event": {
+    "farbe": "warn",
+    "strich": [
+     7,
+     3,
+     1.5,
+     3
+    ],
+    "wort": "Ereignis"
+   },
+   "public": {
+    "farbe": "accent",
+    "strich": [],
+    "wort": "öffentlich"
+   },
+   "zugang": {
+    "farbe": "ok",
+    "strich": [
+     5,
+     3
+    ],
+    "wort": "Zugang über Tardis"
+   }
+  },
+  "zustaende": {
+   "aus": {
+    "satz": "Läuft gewollt nicht (manuell, geplant oder auf Abruf).",
+    "stil": {
+     "deckkraft": 0.8,
+     "fuellung": null,
+     "kontur": "dim",
+     "strich": []
+    },
+    "wort": "bewusst aus",
+    "zahl": 0
+   },
+   "gestoert": {
+    "satz": "Soll laufen und läuft nicht.",
+    "stil": {
+     "deckkraft": 1,
+     "fuellung": "bad",
+     "kontur": "bad",
+     "strich": []
+    },
+    "wort": "gestört",
+    "zahl": 2
+   },
+   "laeuft": {
+    "satz": "Läuft wie erwartet.",
+    "stil": {
+     "deckkraft": 1,
+     "fuellung": "basis",
+     "kontur": "basis",
+     "strich": []
+    },
+    "wort": "läuft",
+    "zahl": 69
+   },
+   "nicht_gefuehrt": {
+    "satz": "Läuft, steht aber in keiner control-map.",
+    "stil": {
+     "deckkraft": 1,
+     "fuellung": "warn-soft",
+     "kontur": "warn",
+     "strich": [
+      3,
+      2
+     ]
+    },
+    "wort": "nicht geführt",
+    "zahl": 1
+   },
+   "schlaeft": {
+    "satz": "Schläft, bis jemand ihn braucht (on-demand).",
+    "stil": {
+     "deckkraft": 0.9,
+     "fuellung": null,
+     "kontur": "basis",
+     "strich": [
+      2,
+      2
+     ]
+    },
+    "wort": "schläft",
+    "zahl": 0
+   },
+   "stillgelegt": {
+    "satz": "Stillgelegt oder umgezogen.",
+    "stil": {
+     "deckkraft": 0.5,
+     "fuellung": null,
+     "kontur": "dim",
+     "strich": [
+      1,
+      3
+     ]
+    },
+    "wort": "stillgelegt",
+    "zahl": 0
+   },
+   "ungemessen": {
+    "satz": "Kein Messweg: über den Zustand ist nichts bekannt.",
+    "stil": {
+     "deckkraft": 0.8,
+     "fuellung": "surface-2",
+     "kontur": "muted",
+     "strich": [
+      1,
+      2
+     ]
+    },
+    "wort": "ungemessen",
+    "zahl": 1
+   },
+   "wartung": {
+    "satz": "In Wartung: aus und für Starts gesperrt.",
+    "stil": {
+     "deckkraft": 1,
+     "fuellung": null,
+     "kontur": "info",
+     "strich": []
+    },
+    "wort": "Wartung",
+    "zahl": 0
+   }
+  }
+ },
+ "stand": "2026-12-12T12:00:00+01:00",
+ "version": 1
+}

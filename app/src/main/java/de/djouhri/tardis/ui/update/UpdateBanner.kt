@@ -6,7 +6,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +38,17 @@ import de.djouhri.tardis.data.update.HashUrteil
 @Composable
 fun UpdateBanner(viewModel: UpdateViewModel) {
     val state by viewModel.state.collectAsState()
+
+    // Einmal nach einem Update: was die neue Fassung bringt.
+    state.wasIstNeu?.let { (titel, text) ->
+        AlertDialog(
+            onDismissRequest = { viewModel.wasIstNeuGesehen() },
+            title = { Text(titel) },
+            text = { Text(text, modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) },
+            confirmButton = { TextButton(onClick = { viewModel.wasIstNeuGesehen() }) { Text("Alles klar") } },
+        )
+    }
+
     val version = state.angeboten ?: return
 
     Surface(
@@ -51,6 +66,17 @@ fun UpdateBanner(viewModel: UpdateViewModel) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
+            // Was die Fassungen seit der installierten bringen (vorher stand hier nichts dazu).
+            val neu = viewModel.neuigkeitenText(version)
+            if (neu.isNotBlank()) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    neu,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.heightIn(max = 160.dp).verticalScroll(rememberScrollState()),
+                )
+            }
 
             state.urteil?.let { urteil ->
                 Spacer(Modifier.height(4.dp))

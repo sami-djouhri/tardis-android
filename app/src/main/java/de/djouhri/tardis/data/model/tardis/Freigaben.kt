@@ -114,6 +114,8 @@ data class Befehl(
     val wirt: String = "host",
     /** Skript kennt einen Probelauf (PROBE=1) und der Laeufer kann ihn. */
     val probe: Boolean = false,
+    /** Probe und, nur bei Gruen, Lauf mit einer Unterschrift (Laeufer v4, seit 2.0.52). */
+    @SerialName("probe_lauf") val probeLauf: Boolean = false,
     val sha256: String,
     val inhalt: String,
     /** Freigegeben, der Laeufer hat die Anfrage noch nicht abgeholt. */
@@ -173,9 +175,12 @@ data class BefehlErgebnis(
     val ausgabe: String = "",
     val ende: Long? = null,
     val angenommen: Long? = null,
-    /** "lauf" oder "probe". */
+    /** "lauf" oder "probe"; bei Probe-dann-Lauf der Teil, bis zu dem es kam. */
     val modus: String = "lauf",
     val veraltet: Boolean = false,
+    /** Vorab lief ein Probelauf (Probe dann Lauf, seit 2.0.52). */
+    @SerialName("probe_vorab") val probeVorab: Boolean = false,
+    @SerialName("probe_rc") val probeRc: Int? = null,
 )
 
 @Serializable
@@ -184,7 +189,7 @@ data class BefehlUnterschrift(
     val ausgestellt: Long,
     val schluessel: String,
     val signatur: String,
-    /** "lauf", "probe" oder "abbruch"; unterschrieben ist jeweils ein eigener Text. */
+    /** "lauf", "probe", "probe-lauf" oder "abbruch"; unterschrieben ist jeweils ein eigener Text. */
     val modus: String = "lauf",
 )
 
@@ -275,8 +280,17 @@ data class PaketTeil(
     val commit: String? = null,
     val betreff: String? = null,
     val commits: Int = 0,
+    /** Laeufer v4 und `# probe: ja`: der Teil kann als Probe dann Lauf ins Paket (seit 2.0.52). */
+    @SerialName("probe_lauf") val probeLauf: Boolean = false,
+    @SerialName("zeile_probe_lauf") val zeileProbeLauf: String? = null,
+    /** Von der App gewaehlt, nicht vom Gateway: "lauf" oder "probe-lauf". */
+    val modus: String = "lauf",
 ) {
-    fun eingabe(): PaketTeilEin = PaketTeilEin(art, wirt, id = id, sha256 = sha256, projekt = projekt, commit = commit)
+    /** Die Zeile, die tatsaechlich unterschrieben wird. */
+    val zeileWirksam: String get() = if (modus == "probe-lauf") zeileProbeLauf ?: zeile else zeile
+
+    fun eingabe(): PaketTeilEin =
+        PaketTeilEin(art, wirt, id = id, sha256 = sha256, projekt = projekt, commit = commit, modus = modus)
 }
 
 @Serializable
@@ -292,7 +306,7 @@ data class PaketAntwort(
     val laeufer: Map<String, Int> = emptyMap(),
     val agenten: Map<String, Int> = emptyMap(),
 ) {
-    val zeilen: List<String> get() = teile.map { it.zeile }
+    val zeilen: List<String> get() = teile.map { it.zeileWirksam }
 }
 
 @Serializable
@@ -303,6 +317,7 @@ data class PaketTeilEin(
     val sha256: String? = null,
     val projekt: String? = null,
     val commit: String? = null,
+    val modus: String = "lauf",
 )
 
 @Serializable

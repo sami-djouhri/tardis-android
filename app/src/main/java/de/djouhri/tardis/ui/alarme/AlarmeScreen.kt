@@ -28,6 +28,7 @@ import de.djouhri.tardis.ui.components.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -297,6 +298,24 @@ private fun AlarmKarte(gruppe: AlarmGruppe, hervorheben: Boolean = false) {
                         maxLines = if (auf) Int.MAX_VALUE else 2,
                         overflow = TextOverflow.Ellipsis,
                     )
+                }
+                // Was tun und der erste Befehl der Regel, erst aufgeklappt: sie
+                // sind lang und gelten fuer alle Alarme der Gruppe gleich.
+                if (auf) {
+                    a.hinweis?.takeIf { it.isNotBlank() }?.let {
+                        Spacer(Modifier.height(4.dp))
+                        Text("Was tun", style = MaterialTheme.typography.labelSmall, color = TextLeise)
+                        Text(it, style = MaterialTheme.typography.bodySmall)
+                    }
+                    a.ersterSchritt?.takeIf { it.isNotBlank() }?.let { befehl ->
+                        Spacer(Modifier.height(4.dp))
+                        Text(befehl, style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace))
+                        TextButton(onClick = {
+                            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            cm.setPrimaryClip(ClipData.newPlainText("befehl", befehl))
+                            Toast.makeText(context, "Befehl kopiert", Toast.LENGTH_SHORT).show()
+                        }) { Text("Befehl kopieren") }
+                    }
                 }
                 val neben = listOfNotNull(a.kurzId, a.instanz, seitText(a.seit))
                 if (neben.isNotEmpty()) {

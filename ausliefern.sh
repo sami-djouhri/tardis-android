@@ -135,7 +135,7 @@ echo "  tardis-$versionName.apk + tardis.apk geschrieben"
 # liest sein Programm von dort. Ein zweiter stdin-Umleiter in derselben Zeile
 # haette das Programm durch den Changelog ersetzt, und die Fehlermeldung waere
 # ein SyntaxError in einem deutschen Satz gewesen.
-TARDIS_CHANGELOG="$text" python3 - "$ZIEL/tardis-version.json" "$versionCode" "$versionName" "$pruefsumme" <<'PY'
+TARDIS_CHANGELOG="$text" python3 - "$ZIEL/tardis-version.json.neu" "$versionCode" "$versionName" "$pruefsumme" <<'PY'
 import json, os, sys
 ziel, code, name, summe = sys.argv[1:5]
 with open(ziel, "w", encoding="utf-8") as f:
@@ -145,6 +145,9 @@ with open(ziel, "w", encoding="utf-8") as f:
               f, ensure_ascii=False, indent=2)
     f.write("\n")
 PY
+python3 "${NEUIGKEITEN:-$(dirname "$(readlink -f "$0")")/../saganta-android/neuigkeiten.py}" \
+    einpflegen "$ZIEL/tardis-version.json.neu" "$ZIEL/tardis-version.json"
+mv -f "$ZIEL/tardis-version.json.neu" "$ZIEL/tardis-version.json"
 echo "  tardis-version.json geschrieben"
 
 # --- Gegenlesen -------------------------------------------------------------

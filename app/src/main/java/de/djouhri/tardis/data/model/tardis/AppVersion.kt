@@ -17,4 +17,13 @@ data class AppVersion(
     val changelog: String = "",
     val apkUrl: String = "/tardis.apk",
     val sha256: String = "",
+    val neuigkeiten: List<Neuigkeit> = emptyList(),
+)
+
+/** Ein Eintrag aus `neuigkeiten` in tardis-version.json. */
+@Serializable
+data class Neuigkeit(
+    val versionCode: Int = 0,
+    val versionName: String = "",
+    val text: String = "",
 )

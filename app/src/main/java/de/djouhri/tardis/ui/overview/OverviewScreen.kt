@@ -258,14 +258,16 @@ fun OverviewScreen(
     onAlarmeNeu: () -> Unit = {},
     /** Unterseite Verfuegbarkeit (wie die Web-Flaeche Reliability, seit 2.0.14). */
     onOpenVerfuegbarkeit: () -> Unit = {},
-    /** Topologie im Browser (seit 2.0.47; null im öffentlichen Bau ohne Adresse). */
-    onOpenTopologie: (() -> Unit)? = null,
+    /** Topologie (nativ seit 2.0.53, dieselbe Ansicht wie im Web). */
+    onOpenTopologie: () -> Unit = {},
     /** Unterseite Wirte (alle Wirte mit Verlauf, seit 2.0.17). */
     onOpenWirte: () -> Unit = {},
     /** Unterseite Sicherung (2.0.25). */
     onOpenBackups: () -> Unit = {},
     /** Unterseite „Wartet auf dich" (2.0.25). */
     onOpenOwner: () -> Unit = {},
+    onOpenKapazitaet: () -> Unit = {},
+    onOpenLeitstand: () -> Unit = {},
     viewModel: OverviewViewModel = hiltViewModel(),
     notknopf: NotknopfViewModel = hiltViewModel(),
 ) {
@@ -335,7 +337,12 @@ fun OverviewScreen(
                     // sie sollen nicht wie zwei weitere Befundkarten aussehen.
                     Row(horizontalArrangement = Arrangement.spacedBy(Abstand.zwischenKarten)) {
                         SprungKarte("Verfügbarkeit", "Laufzeit, Vorfälle", onOpenVerfuegbarkeit, Modifier.weight(1f))
-                        onOpenTopologie?.let { SprungKarte("Topologie", "im Browser", it, Modifier.weight(1f)) }
+                        SprungKarte("Topologie", "Wirte und Wege", onOpenTopologie, Modifier.weight(1f))
+                    }
+                    // Übersicht nach der Gliederung (Tardis eins 4): Kapazität und Leitstand.
+                    Row(horizontalArrangement = Arrangement.spacedBy(Abstand.zwischenKarten)) {
+                        SprungKarte("Kapazität", "wo noch Platz ist", onOpenKapazitaet, Modifier.weight(1f))
+                        SprungKarte("Leitstand", "was dran ist", onOpenLeitstand, Modifier.weight(1f))
                     }
                 }
             }

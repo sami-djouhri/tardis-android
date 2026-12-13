@@ -180,6 +180,8 @@ class ServicesViewModel @Inject constructor(
 @Composable
 fun ServicesScreen(
     onOpenDetail: (host: String, name: String) -> Unit,
+    onOpenVerfuegbarkeit: () -> Unit = {},
+    onOpenAbruf: () -> Unit = {},
     viewModel: ServicesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -187,6 +189,11 @@ fun ServicesScreen(
     LaunchedEffect(Unit) { viewModel.load() }
 
     Column(modifier = Modifier.fillMaxSize()) {
+        // Dienste nach der Gliederung (Tardis eins 1): Verfügbarkeit und Auf Abruf gehören hierher.
+        Row(modifier = Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.TextButton(onClick = onOpenVerfuegbarkeit) { Text("Verfügbarkeit") }
+            androidx.compose.material3.TextButton(onClick = onOpenAbruf) { Text("Auf Abruf") }
+        }
         Filterleiste(state, viewModel)
 
         PullToRefreshBox(

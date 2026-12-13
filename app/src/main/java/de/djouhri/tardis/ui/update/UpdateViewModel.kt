@@ -11,8 +11,10 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import de.djouhri.tardis.BuildConfig
 import de.djouhri.tardis.data.local.SettingsStore
 import de.djouhri.tardis.data.model.tardis.AppVersion
+import de.djouhri.tardis.data.model.tardis.Neuigkeit
 import de.djouhri.tardis.data.repository.UpdateRepository
 import de.djouhri.tardis.data.update.HashUrteil
+import de.djouhri.tardis.data.update.Neuigkeiten
 import de.djouhri.tardis.data.update.UpdateRegeln
 import de.djouhri.tardis.util.userMessage
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +34,8 @@ data class UpdateUiState(
     val bereit: File? = null,
     val urteil: HashUrteil? = null,
     val fehler: String? = null,
+    /** Titel und Text fuer „Was ist neu?" einmal nach einem Update. */
+    val wasIstNeu: Pair<String, String>? = null,
 ) {
     val installierteVersion: String get() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 }
@@ -56,7 +60,44 @@ class UpdateViewModel @Inject constructor(
 
     init {
         pruefeWennFaellig()
+        pruefeWasIstNeu()
     }
+
+    private val merkzettel get() = context.getSharedPreferences("tardis_was_ist_neu", Context.MODE_PRIVATE)
+
+    /**
+     * Einmal nach einem Update: was die neue Fassung bringt. Quelle ist erst der
+     * Merkzettel aus [installieren], sonst `/app-version`. Antwortet das Gateway
+     * nicht, versucht es der naechste Start (der Stand wird erst danach gemerkt).
+     */
+    private fun pruefeWasIstNeu() {
+        viewModelScope.launch {
+            val installiert = BuildConfig.VERSION_CODE
+            val zuletzt = if (merkzettel.contains("zuletzt")) merkzettel.getInt("zuletzt", 0) else null
+            if (zuletzt != null && zuletzt >= installiert) return@launch
+            val paket = context.packageManager.getPackageInfo(context.packageName, 0)
+            val warUpdate = paket.lastUpdateTime > paket.firstInstallTime
+            val gemerkt = if (merkzettel.getInt("gemerkt_code", -1) == installiert) {
+                merkzettel.getString("gemerkt", null)?.let { Neuigkeit(installiert, BuildConfig.VERSION_NAME, it) }
+            } else null
+            var auswahl = Neuigkeiten.nachUpdate(listOfNotNull(gemerkt), zuletzt, installiert, warUpdate)
+            if (auswahl.isEmpty() && (zuletzt != null || warUpdate)) {
+                val fern = repository.neuesteVersion().getOrNull() ?: return@launch
+                auswahl = Neuigkeiten.nachUpdate(Neuigkeiten.von(fern), zuletzt, installiert, warUpdate)
+            }
+            merkzettel.edit().putInt("zuletzt", installiert).remove("gemerkt").remove("gemerkt_code").apply()
+            if (auswahl.isNotEmpty()) {
+                val text = if (gemerkt != null && auswahl.size == 1) gemerkt.text else Neuigkeiten.alsText(auswahl)
+                _state.update { it.copy(wasIstNeu = "Was ist neu in ${auswahl.first().versionName}?" to text) }
+            }
+        }
+    }
+
+    fun wasIstNeuGesehen() = _state.update { it.copy(wasIstNeu = null) }
+
+    /** Text fuer den Banner: alle Fassungen seit der installierten. */
+    fun neuigkeitenText(version: AppVersion): String =
+        Neuigkeiten.alsText(Neuigkeiten.zwischen(Neuigkeiten.von(version), BuildConfig.VERSION_CODE, version.versionCode))
 
     /**
      * Selbsttaetige Pruefung, hoechstens alle paar Stunden.
@@ -147,6 +188,10 @@ class UpdateViewModel @Inject constructor(
      */
     fun installieren(): Result<Unit> = runCatching {
         val datei = _state.value.bereit ?: error("Es liegt keine geladene Datei bereit.")
+        _state.value.angeboten?.let { v ->
+            // Text fuer „Was ist neu?" nach dem Neustart, auch ohne Netz.
+            merkzettel.edit().putInt("gemerkt_code", v.versionCode).putString("gemerkt", neuigkeitenText(v)).apply()
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
             !context.packageManager.canRequestPackageInstalls()
         ) {

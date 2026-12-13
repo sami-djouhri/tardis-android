@@ -48,7 +48,9 @@ class FreigabeSchluessel @Inject constructor() {
                 teile.joinToString("") { "$it\n" }).toByteArray(Charsets.UTF_8)
         }
 
-        fun paketZeileBefehl(wirt: String, id: String, sha256: String): String = "befehl wirt=$wirt id=$id sha256=$sha256"
+        /** Reiner Lauf ohne Modus (v3-Form); Probe dann Lauf haengt ` modus=probe-lauf` an (Laeufer v4). */
+        fun paketZeileBefehl(wirt: String, id: String, sha256: String, modus: String = "lauf"): String =
+            "befehl wirt=$wirt id=$id sha256=$sha256" + if (modus == "lauf") "" else " modus=$modus"
 
         fun paketZeileDeploy(wirt: String, projekt: String, repo: String, commit: String): String =
             "deploy wirt=$wirt projekt=$projekt repo=$repo commit=$commit"

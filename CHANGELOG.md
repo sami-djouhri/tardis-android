@@ -1,5 +1,45 @@
 # Changelog
 
+## Was tun steht jetzt am Alarm (2026-12-12, 2.0.54)
+
+Klappst du einen Alarm auf, steht darunter, was zu tun ist. Der Text kommt
+aus der Alarmregel selbst, genau wie im Tardis-Web. Hat die Regel einen
+ersten Befehl, steht er darunter, und „Befehl kopieren“ legt ihn in die
+Zwischenablage.
+
+## Topologie wieder in der App, gleich wie im Web (2026-12-12, 2.0.53)
+
+Die Topologie öffnet nicht mehr den Browser, sie steht wieder in der App.
+Sie sieht aus wie im Tardis-Web, denn beide zeichnen jetzt dieselbe Antwort
+von Tardis: gleiche Orte, Inseln je Wirt, Farben, Zustände und
+Ausfall-Kette. Antippen zeigt einen Knoten mit seiner Kette. „Ausfall
+durchspielen“ zeigt, was mit ausfiele. Dazu gibt es „Umgebung“, „Nur
+Auffälliges“, die Suche und eine Legende. Zwei Finger zoomen und schieben.
+
+## Auswählen statt alles auf einmal, Probe dann Lauf (2026-12-12, 2.0.52)
+
+Die Sammelkarte oben heißt jetzt „Mehrere freigeben“. Unter „Auswählen“ hat
+jeder Teil einen Haken, und unterschrieben wird einmal für genau die
+angehakten Teile. Der Rest bleibt offen. Befehle, die einen Probelauf
+kennen, laufen dabei erst als Probe und nur bei Grün echt. Der Haken „erst
+Probe“ ist vorbelegt. Auf der einzelnen Karte heißt derselbe Knopf „Probe,
+dann echt“, daneben steht „ohne Probe“. Ist ein Lauf rot geworden, etwa weil
+ein Wirt gerade weg war, kannst du ihn mit „Erneut ausführen“ noch einmal
+starten. Er muss nicht erst nachgebessert werden. Enthält auch den nie
+einzeln ausgelieferten Stand 2.0.51 (Betrieb in der App).
+
+## Fünf Bereiche wie im Web, Betrieb nativ (2026-12-10, 2.0.51)
+
+Die Leiste heißt jetzt wie im Tardis-Web: Übersicht, Freigaben, Dienste,
+Betrieb, Topologie. Unter Betrieb stehen Alarme, Sicherungen, Sicherheit,
+Heilung, Hausbus und Eingang; Verfügbarkeit und Auf Abruf stehen bei den
+Diensten, Kapazität und Leitstand bei der Übersicht. „Mehr“ gibt es nicht
+mehr, Einstellungen stehen unter Betrieb. Neu in der App: Sicherheit (Risiko,
+CVE je Wirt, IOC-Wächter), Heilung (Reparaturen ausführen, mit Rückfrage),
+Hausbus (Vorschläge, Regeln, Protokoll), Sicherungsaufträge anstoßen,
+Kapazität und Leitstand. Was nicht gemessen ist, steht als Grund da, nicht
+als leere Liste. Topologie öffnet weiter das Web.
+
 ## Freigaben rechnen selbst nach (2026-12-09, 2.0.50)
 
 Bevor die App einen Befehl unterschreibt, rechnet sie den Prüfwert aus dem

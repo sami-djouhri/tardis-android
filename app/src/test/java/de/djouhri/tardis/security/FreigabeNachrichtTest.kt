@@ -48,6 +48,9 @@ class FreigabeNachrichtTest {
             .toByteArray(Charsets.UTF_8)
         assertArrayEquals(erwartet, FreigabeSchluessel.paketNachricht(zeilen, 1800000000L))
         assertEquals(zeilen[1], FreigabeSchluessel.paketZeileBefehl("host", "a-1", "0".repeat(64)))
+        // Probe dann Lauf (Laeufer v4): gleiche Zeile wie laeufer.paket_zeile(..., "probe-lauf")
+        assertEquals(zeilen[1] + " modus=probe-lauf",
+            FreigabeSchluessel.paketZeileBefehl("host", "a-1", "0".repeat(64), "probe-lauf"))
         assertEquals(zeilen[0], FreigabeSchluessel.paketZeileDeploy("node1", "tanko", "clients/tanko", "a".repeat(40)))
     }
 

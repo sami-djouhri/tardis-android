@@ -33,7 +33,13 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import de.djouhri.tardis.data.model.tardis.BackupWirt
 import de.djouhri.tardis.data.model.tardis.BackupsResponse
 import de.djouhri.tardis.data.model.tardis.stundenText
+import de.djouhri.tardis.data.repository.BetriebRepository
 import de.djouhri.tardis.data.repository.OpsRepository
+import de.djouhri.tardis.data.model.tardis.SicherungenAus
+import de.djouhri.tardis.data.model.tardis.SicherungsAuftrag
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
 import de.djouhri.tardis.ui.components.ErrorMessage
 import de.djouhri.tardis.ui.components.StatusDot
 import de.djouhri.tardis.ui.theme.StatusDown
@@ -57,11 +63,17 @@ data class BackupsUiState(
     val antwort: BackupsResponse? = null,
     /** Zeitpunkt (epoch ms), wenn [antwort] aus dem Speicher kommt. */
     val altStand: Long? = null,
+    /** Sicherungsaufträge des Backup-Managers (Tardis eins 4), anstoßbar. */
+    val auftraege: SicherungenAus? = null,
+    val hinweis: String? = null,
+    /** Auftrag, der gerade angestoßen wird. */
+    val laeuft: Int? = null,
 )
 
 @HiltViewModel
 class BackupsViewModel @Inject constructor(
     private val opsRepository: OpsRepository,
+    private val betrieb: BetriebRepository,
 ) : ViewModel() {
     private val _state = MutableStateFlow(BackupsUiState())
     val state = _state.asStateFlow()
@@ -75,8 +87,24 @@ class BackupsViewModel @Inject constructor(
                 },
                 onFailure = { e -> _state.update { it.copy(loading = false, refreshing = false, error = e.userMessage()) } },
             )
+            betrieb.sicherungen().onSuccess { a -> _state.update { it.copy(auftraege = a) } }
         }
     }
+
+    /** Stößt einen Auftrag an; der Backup-Manager führt ihn aus, hier steht nur die Antwort. */
+    fun sichern(a: SicherungsAuftrag) {
+        val id = a.id ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(laeuft = id) }
+            val m = betrieb.sichern(id).fold(
+                onSuccess = { r -> if (r.ok) "${a.name}: ${r.meldung}" else "${a.name} nicht angestoßen: ${r.meldung}" },
+                onFailure = { e -> "${a.name} nicht angestoßen: ${e.userMessage()}" },
+            )
+            _state.update { it.copy(laeuft = null, hinweis = m) }
+        }
+    }
+
+    fun hinweisGelesen() = _state.update { it.copy(hinweis = null) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -104,14 +132,21 @@ fun BackupsScreen(viewModel: BackupsViewModel = hiltViewModel()) {
 
             !a.gemessen -> ErrorMessage(message = a.fehler ?: "Sicherungsstand nicht gemessen", onRetry = { viewModel.load() })
 
-            else -> BackupsInhalt(a)
+            else -> BackupsInhalt(a, state.auftraege, state.hinweis, state.laeuft, onSichern = viewModel::sichern, onHinweisGelesen = viewModel::hinweisGelesen)
         }
     }
 }
 
 /** Ohne ViewModel, damit der Bildschirmfoto-Test sie mit Demo-Daten zeichnen kann. */
 @Composable
-fun BackupsInhalt(a: BackupsResponse) {
+fun BackupsInhalt(
+    a: BackupsResponse,
+    auftraege: SicherungenAus? = null,
+    hinweis: String? = null,
+    laeuft: Int? = null,
+    onSichern: (SicherungsAuftrag) -> Unit = {},
+    onHinweisGelesen: () -> Unit = {},
+) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -134,6 +169,48 @@ fun BackupsInhalt(a: BackupsResponse) {
         // Auffaellige zuerst: die Frage auf dieser Seite ist „wo fehlt etwas".
         items(a.wirte.sortedWith(compareBy({ !it.istAuffaellig }, { it.bekanntAus }, { it.name })), key = { it.name }) {
             WirtZeile(it, a.probenGemessen)
+        }
+        // Aufträge des Backup-Managers, jetzt anstoßbar (Tardis eins 4). Ungemessen
+        // wird gesagt, nicht verschwiegen.
+        if (auftraege != null) {
+            item { Text("Aufträge", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
+            hinweis?.let { h ->
+                item {
+                    Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth().clickable { onHinweisGelesen() }) {
+                        Text(h, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+            if (!auftraege.gemessen) {
+                item { Text(auftraege.fehler ?: "Aufträge nicht gemessen", style = MaterialTheme.typography.bodySmall, color = StatusWarn) }
+            } else {
+                items(auftraege.auftraege.sortedWith(compareBy({ it.ton == "ok" }, { it.name })), key = { "auftrag-${it.id ?: it.name}" }) { auf ->
+                    AuftragZeile(auf, laeuft == auf.id, onSichern)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AuftragZeile(auf: SicherungsAuftrag, laeuft: Boolean, onSichern: (SicherungsAuftrag) -> Unit) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(auf.name, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    listOfNotNull(
+                        auf.alterH?.let { "vor ${stundenText(it, dativ = true) ?: "?"}" },
+                        auf.groesseBytes?.let { String.format(Locale.GERMANY, "%.1f GB", it / 1e9) },
+                        auf.fehler,
+                    ).joinToString(" · ").ifEmpty { auf.status ?: "kein Lauf bekannt" },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = when (auf.ton) { "bad" -> StatusDown; "warn" -> StatusWarn; else -> TextLeise },
+                )
+            }
+            if (auf.id != null) {
+                TextButton(onClick = { onSichern(auf) }, enabled = !laeuft) { Text(if (laeuft) "läuft…" else "Jetzt sichern") }
+            }
         }
     }
 }

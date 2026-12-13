@@ -6,7 +6,8 @@ import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Badge
@@ -72,9 +73,13 @@ import kotlinx.coroutines.delay
 import de.djouhri.tardis.ui.overview.OverviewScreen
 import de.djouhri.tardis.ui.reliability.ReliabilityScreen
 import de.djouhri.tardis.ui.wirte.WirteScreen
-import de.djouhri.tardis.ui.mehr.MehrScreen
-import de.djouhri.tardis.ui.mehr.WebAdresseViewModel
-import androidx.compose.ui.platform.LocalUriHandler
+import de.djouhri.tardis.ui.betrieb.BetriebScreen
+import de.djouhri.tardis.ui.betrieb.HausbusScreen
+import de.djouhri.tardis.ui.betrieb.HeilungScreen
+import de.djouhri.tardis.ui.betrieb.KapazitaetScreen
+import de.djouhri.tardis.ui.betrieb.LeitstandScreen
+import de.djouhri.tardis.ui.betrieb.SicherheitScreen
+import de.djouhri.tardis.ui.topologie.TopologieScreen
 import de.djouhri.tardis.ui.services.ServiceDetailScreen
 import de.djouhri.tardis.ui.services.ServicesScreen
 import de.djouhri.tardis.ui.settings.SettingsScreen
@@ -90,7 +95,13 @@ import kotlinx.serialization.Serializable
 @Serializable object InboxRoute
 @Serializable object SettingsRoute
 @Serializable object ReliabilityRoute
-@Serializable object MehrRoute
+@Serializable object BetriebRoute
+@Serializable object TopologieRoute
+@Serializable object SicherheitRoute
+@Serializable object HeilungRoute
+@Serializable object HausbusRoute
+@Serializable object KapazitaetRoute
+@Serializable object LeitstandRoute
 @Serializable object WirteRoute
 @Serializable object FreigabenRoute
 @Serializable object BackupsRoute
@@ -110,13 +121,18 @@ private data class TopLevelDest(
     val icon: ImageVector,
 )
 
-private val topLevelDests = listOf(
-    TopLevelDest("Start", OverviewRoute, Icons.Filled.Dashboard),
-    TopLevelDest("Freigaben", FreigabenRoute, Icons.Filled.VerifiedUser),
-    TopLevelDest("Dienste", ServicesRoute, Icons.Filled.Storage),
-    TopLevelDest("Alarme", AlarmeRoute, Icons.Filled.NotificationsActive),
-    TopLevelDest("Mehr", MehrRoute, Icons.Filled.MoreHoriz),
-)
+private val topLevelDests = Gliederung.bereiche.map { b ->
+    when (b.id) {
+        "uebersicht" -> TopLevelDest(b.label, OverviewRoute, Icons.Filled.Dashboard)
+        "freigaben" -> TopLevelDest(b.label, FreigabenRoute, Icons.Filled.VerifiedUser)
+        "dienste" -> TopLevelDest(b.label, ServicesRoute, Icons.Filled.Storage)
+        "betrieb" -> TopLevelDest(b.label, BetriebRoute, Icons.Filled.Build)
+        else -> TopLevelDest(b.label, TopologieRoute, Icons.Filled.Hub)
+    }
+}
+
+/** Namen der Leiste, für den Gliederungstest ohne Compose. */
+internal fun leistenNamen(): List<String> = topLevelDests.map { it.label }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -183,9 +199,6 @@ fun TardisMainScreen(
     // Alles, was auf eine Entscheidung wartet: Deploys, Befehle, Hausbus-Fragen.
     val wartend = FreigabenLogik.zaehler(freigaben.antwort, freigaben.befehle, freigaben.hausbus)
         .let { it.deploys + it.befehleOffen + it.hausbus }
-    val uri = LocalUriHandler.current
-    val webAdresse: WebAdresseViewModel = hiltViewModel()
-    val topologieImWeb by webAdresse.topologie.collectAsState()
 
     val isTopLevel = topLevelDests.any { dest ->
         currentDestination?.hierarchy?.any { it.hasRoute(dest.route::class) } == true
@@ -195,8 +208,14 @@ fun TardisMainScreen(
         currentDestination?.hasRoute(SettingsRoute::class) == true -> "Einstellungen"
         currentDestination?.hasRoute(ReliabilityRoute::class) == true -> "Verfügbarkeit"
         currentDestination?.hasRoute(WirteRoute::class) == true -> "Wirte"
+        currentDestination?.hierarchy?.any { it.hasRoute(TopologieRoute::class) } == true -> "Topologie"
         currentDestination?.hierarchy?.any { it.hasRoute(FreigabenRoute::class) } == true -> "Freigaben"
-        currentDestination?.hierarchy?.any { it.hasRoute(MehrRoute::class) } == true -> "Mehr"
+        currentDestination?.hierarchy?.any { it.hasRoute(BetriebRoute::class) } == true -> "Betrieb"
+        currentDestination?.hasRoute(SicherheitRoute::class) == true -> "Sicherheit"
+        currentDestination?.hasRoute(HeilungRoute::class) == true -> "Heilung"
+        currentDestination?.hasRoute(HausbusRoute::class) == true -> "Hausbus"
+        currentDestination?.hasRoute(KapazitaetRoute::class) == true -> "Kapazität"
+        currentDestination?.hasRoute(LeitstandRoute::class) == true -> "Leitstand"
         currentDestination?.hasRoute(BackupsRoute::class) == true -> "Sicherung"
         currentDestination?.hasRoute(OwnerRoute::class) == true -> "Wartet auf dich"
         currentDestination?.hasRoute(MeldungenRoute::class) == true -> "Meldungen"
@@ -343,10 +362,18 @@ fun TardisMainScreen(
                         },
                         onAlarmeNeu = { alarmeViewModel.load() },
                         onOpenVerfuegbarkeit = { navController.navigate(ReliabilityRoute) { launchSingleTop = true } },
-                        onOpenTopologie = topologieImWeb?.let { u -> { runCatching { uri.openUri(u) }; Unit } },
+                        onOpenTopologie = {
+                            navController.navigate(TopologieRoute) {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
                         onOpenWirte = { navController.navigate(WirteRoute) { launchSingleTop = true } },
                         onOpenBackups = { navController.navigate(BackupsRoute) { launchSingleTop = true } },
                         onOpenOwner = { navController.navigate(OwnerRoute) { launchSingleTop = true } },
+                        onOpenKapazitaet = { navController.navigate(KapazitaetRoute) { launchSingleTop = true } },
+                        onOpenLeitstand = { navController.navigate(LeitstandRoute) { launchSingleTop = true } },
                         onOpenAlarme = {
                             navController.navigate(AlarmeRoute) {
                                 popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -367,6 +394,8 @@ fun TardisMainScreen(
                         onOpenDetail = { host, name ->
                             navController.navigate(ServiceDetailRoute(host, name))
                         },
+                        onOpenVerfuegbarkeit = { navController.navigate(ReliabilityRoute) { launchSingleTop = true } },
+                        onOpenAbruf = { navController.navigate(AbrufRoute) { launchSingleTop = true } },
                     )
                 }
                 composable<ServiceDetailRoute> { entry ->
@@ -379,17 +408,32 @@ fun TardisMainScreen(
                 composable<ReliabilityRoute> {
                     ReliabilityScreen()
                 }
-                composable<MehrRoute> {
-                    MehrScreen(
-                        topologie = topologieImWeb,
-                        onWirte = { navController.navigate(WirteRoute) { launchSingleTop = true } },
-                        onSicherung = { navController.navigate(BackupsRoute) { launchSingleTop = true } },
-                        onOwner = { navController.navigate(OwnerRoute) { launchSingleTop = true } },
-                        onVerfuegbarkeit = { navController.navigate(ReliabilityRoute) { launchSingleTop = true } },
-                        onAbruf = { navController.navigate(AbrufRoute) { launchSingleTop = true } },
-                        onEingang = { navController.navigate(InboxRoute) { launchSingleTop = true } },
+                composable<BetriebRoute> {
+                    BetriebScreen(
+                        alarme = alarme.anzahl ?: 0,
+                        onZiel = { id ->
+                            val ziel: Any = when (id) {
+                                "alarme" -> AlarmeRoute
+                                "backups" -> BackupsRoute
+                                "sicherheit" -> SicherheitRoute
+                                "heilung" -> HeilungRoute
+                                "hausbus" -> HausbusRoute
+                                else -> InboxRoute
+                            }
+                            navController.navigate(ziel) { launchSingleTop = true }
+                        },
                         onEinstellungen = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
                     )
+                }
+                composable<SicherheitRoute> { SicherheitScreen() }
+                composable<HeilungRoute> { HeilungScreen() }
+                composable<HausbusRoute> {
+                    HausbusScreen(onFreigaben = { navController.navigate(FreigabenRoute) { launchSingleTop = true } })
+                }
+                composable<KapazitaetRoute> { KapazitaetScreen() }
+                composable<LeitstandRoute> { LeitstandScreen() }
+                composable<TopologieRoute> {
+                    TopologieScreen(onOpenDetail = { host, name -> navController.navigate(ServiceDetailRoute(host, name)) })
                 }
                 composable<WirteRoute> {
                     WirteScreen()
@@ -468,11 +512,11 @@ internal fun TardisLeiste(
             NavigationBarItem(
                 icon = {
                     val zahl = when (dest.route) {
-                        AlarmeRoute -> alarme.anzahl ?: 0
+                        BetriebRoute -> alarme.anzahl ?: 0
                         FreigabenRoute -> wartend
                         else -> 0
                     }
-                    val kritisch = dest.route == AlarmeRoute && alarme.kritisch > 0
+                    val kritisch = dest.route == BetriebRoute && alarme.kritisch > 0
                     if (zahl > 0) {
                         BadgedBox(badge = {
                             val farbe = if (kritisch) MaterialTheme.colorScheme.error
@@ -482,7 +526,7 @@ internal fun TardisLeiste(
                                 modifier = if (kritisch) Modifier.glut(farbe, weite = 1.6f) else Modifier,
                             ) { Text(if (zahl > 99) "99+" else "$zahl") }
                         }) {
-                            val was = if (dest.route == FreigabenRoute) "warten auf dich" else "aktiv"
+                            val was = if (dest.route == FreigabenRoute) "warten auf dich" else "Alarme aktiv"
                             Icon(dest.icon, contentDescription = "${dest.label}, $zahl $was")
                         }
                     } else {

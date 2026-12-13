@@ -91,6 +91,7 @@ import de.djouhri.tardis.data.model.tardis.PaketUnterschrift
 import de.djouhri.tardis.freigaben.FreigabenLogik
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
 import kotlinx.coroutines.delay
@@ -168,7 +169,7 @@ class FreigabenViewModel @Inject constructor(
                 return@launch
             }
             repository.paketFreigeben(PaketUnterschrift(ausgestellt, fp, sig, p.teile.map { it.eingabe() })).fold(
-                onSuccess = { r -> melde("Paket freigegeben: ${r.freigegeben} Teile. Läufer und Wirte legen los.") },
+                onSuccess = { r -> melde("Freigegeben: ${r.freigegeben} Teile. Läufer und Wirte legen los.") },
                 onFailure = { e -> melde("Paket: ${e.userMessage()}", fehler = true) },
             )
             load()
@@ -267,6 +268,7 @@ class FreigabenViewModel @Inject constructor(
                 onSuccess = {
                     melde(when (modus) {
                         "probe" -> "${b.titel}: Probelauf freigegeben, ${b.wirt} zeigt gleich, was er täte."
+                        "probe-lauf" -> "${b.titel}: freigegeben, ${b.wirt} probt erst und läuft nur bei Grün."
                         "abbruch" -> "${b.titel}: Abbruch unterschrieben, ${b.wirt} beendet das Skript."
                         else -> "${b.titel}: freigegeben, ${b.wirt} führt es gleich aus."
                     })
@@ -366,6 +368,7 @@ fun FreigabenScreen(viewModel: FreigabenViewModel = hiltViewModel()) {
         deviceAuth.unterschreiben(
             title = when (modus) {
                 "probe" -> "Probelauf auf ${b.wirt} (ändert nichts)"
+                "probe-lauf" -> "Erst Probe, bei Grün als root auf ${b.wirt}"
                 "abbruch" -> "Lauf auf ${b.wirt} abbrechen"
                 else -> "Als root auf ${b.wirt} ausführen"
             },
@@ -380,7 +383,7 @@ fun FreigabenScreen(viewModel: FreigabenViewModel = hiltViewModel()) {
         if (deviceAuth == null || !deviceAuth.canAuthenticate()) return@freigeben
         val sig = viewModel.vorbereiten() ?: return@freigeben
         deviceAuth.unterschreiben(
-            title = "Tagespaket mit ${p.teile.size} Teilen freigeben",
+            title = if (p.teile.size == 1) "1 Teil freigeben" else "${p.teile.size} Teile freigeben",
             subtitle = p.teile.joinToString { it.titel }.take(120),
             signature = sig,
             onSuccess = { viewModel.paketUnterschreiben(p, it) },
@@ -488,7 +491,7 @@ internal fun FreigabenInhalt(
                 p,
                 aktiv = state.schluesselGemeldet && geraeteschutz && state.beschaeftigt == null,
                 beschaeftigt = state.beschaeftigt == "paket",
-                onFreigeben = { onPaket(p) },
+                onFreigeben = { auswahl -> onPaket(auswahl) },
             )
         }
         if (a != null && a.konfiguriert) {
@@ -556,35 +559,44 @@ internal fun FreigabenInhalt(
 }
 
 @Composable
-private fun PaketKarte(p: PaketAntwort, aktiv: Boolean, beschaeftigt: Boolean, onFreigeben: () -> Unit) {
+private fun PaketKarte(p: PaketAntwort, aktiv: Boolean, beschaeftigt: Boolean, onFreigeben: (PaketAntwort) -> Unit) {
     var offen by remember(p.zeilen) { mutableStateOf(false) }
     var gesehen by remember(p.zeilen) { mutableStateOf(false) }
-    val befehle = p.teile.count { it.art == "befehl" }
-    val deploys = p.teile.size - befehle
+    val vorauswahl = remember(p.zeilen) { FreigabenLogik.vorauswahl(p) }
+    var gewaehlt by remember(p.zeilen) { mutableStateOf(vorauswahl.first) }
+    var probe by remember(p.zeilen) { mutableStateOf(vorauswahl.second) }
+    val auswahl = FreigabenLogik.paketAuswahl(p, gewaehlt, probe)
+    val befehle = auswahl.teile.count { it.art == "befehl" }
+    val deploys = auswahl.teile.size - befehle
+    val mitProbe = auswahl.teile.count { it.modus == "probe-lauf" }
+    val ampel = auswahl.teile.map { it.ampel }.maxByOrNull { when (it) { "rot" -> 2; "gelb" -> 1; else -> 0 } } ?: "gruen"
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(Abstand.karte), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Spacer(Modifier.size(12.dp).background(ampelFarbe(p.ampel), RoundedCornerShape(6.dp)))
+                Spacer(Modifier.size(12.dp).background(ampelFarbe(ampel), RoundedCornerShape(6.dp)))
                 Spacer(Modifier.width(8.dp))
-                Text("Tagespaket: ${p.teile.size} Teile", fontWeight = FontWeight.SemiBold)
+                Text("Mehrere freigeben: ${auswahl.teile.size} von ${p.teile.size} gewählt", fontWeight = FontWeight.SemiBold)
             }
             Text(
-                listOfNotNull(
+                (listOfNotNull(
                     befehle.takeIf { it > 0 }?.let { if (it == 1) "1 Befehl" else "$it Befehle" },
                     deploys.takeIf { it > 0 }?.let { if (it == 1) "1 Deploy" else "$it Deploys" },
-                ).joinToString(" und ") + ", eine Unterschrift. " + when (p.ampel) {
+                ).joinToString(" und ").ifEmpty { "Nichts gewählt" }) + ", eine Unterschrift. " +
+                    (if (mitProbe > 0) "$mitProbe davon erst als Probe, echt nur bei Grün. " else "") + when (ampel) {
                     "rot" -> "Mindestens ein Teil ist heikel."
                     "gelb" -> "Teile ändern etwas am Wirt."
-                    else -> "Alle Teile grün."
+                    else -> "Alle gewählten Teile grün."
                 },
-                color = if (p.ampel == "rot") StatusDown else TextLeise, style = MaterialTheme.typography.bodySmall,
+                color = if (ampel == "rot") StatusDown else TextLeise, style = MaterialTheme.typography.bodySmall,
             )
             if (offen) {
                 p.teile.forEach { t ->
+                    val k = FreigabenLogik.teilSchluessel(t)
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(checked = k in gewaehlt, onCheckedChange = { an -> gewaehlt = if (an) gewaehlt + k else gewaehlt - k })
                         Spacer(Modifier.size(8.dp).background(ampelFarbe(t.ampel), RoundedCornerShape(4.dp)))
                         Spacer(Modifier.width(8.dp))
-                        Column {
+                        Column(Modifier.weight(1f)) {
                             Text(t.titel, style = MaterialTheme.typography.bodyMedium)
                             val zusatz = when (t.art) {
                                 "befehl" -> listOfNotNull(t.aendert?.let { "ändert: $it" }, "sha256 ${t.sha256?.take(12)}…")
@@ -594,6 +606,12 @@ private fun PaketKarte(p: PaketAntwort, aktiv: Boolean, beschaeftigt: Boolean, o
                             if (t.gruende.isNotEmpty()) {
                                 Text(t.gruende.joinToString(), style = MaterialTheme.typography.bodySmall,
                                     color = if (t.ampel == "rot") StatusDown else TextLeise)
+                            }
+                            if (t.art == "befehl" && t.probeLauf && k in gewaehlt) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Checkbox(checked = k in probe, onCheckedChange = { an -> probe = if (an) probe + k else probe - k })
+                                    Text("erst Probe, echt nur bei Grün", style = MaterialTheme.typography.bodySmall)
+                                }
                             }
                         }
                     }
@@ -606,13 +624,17 @@ private fun PaketKarte(p: PaketAntwort, aktiv: Boolean, beschaeftigt: Boolean, o
                     }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+            ) {
                 OutlinedButton(onClick = { offen = !offen; gesehen = true }) {
-                    Text(if (offen) "Teile zu" else "Teile ansehen", maxLines = 1)
+                    Text(if (offen) "Liste zu" else "Auswählen", maxLines = 1)
                 }
-                Button(onClick = onFreigeben, enabled = aktiv && gesehen) {
+                Button(onClick = { onFreigeben(auswahl) }, enabled = aktiv && gesehen && auswahl.teile.isNotEmpty()) {
                     if (beschaeftigt) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-                    else Text(if (gesehen) "Alles freigeben" else "Erst die Teile ansehen", maxLines = 1)
+                    else Text(if (gesehen) "${auswahl.teile.size} freigeben" else "Erst die Teile ansehen", maxLines = 1)
                 }
             }
         }
@@ -826,7 +848,7 @@ private fun BefehleAbschnitt(
             nachbesserungKopf = true
             Text("In Nachbesserung", style = MaterialTheme.typography.titleSmall, color = TextLeise,
                 modifier = Modifier.padding(top = 8.dp))
-            Text("Rot gelaufen. Das Skript wird nachgebessert, dann steht es wieder oben.",
+            Text("Rot gelaufen, ich bessere nach. Lag es nicht am Skript (etwa ein Wirt war weg), kannst du erneut starten.",
                 style = MaterialTheme.typography.bodySmall, color = TextLeise)
         }
         val lf = b.laeufer(befehl.wirt)
@@ -971,13 +993,31 @@ private fun BefehlKarte(
                 ) { Text("Abbrechen", maxLines = 1) }
             }
             if (b.offen) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Button(
-                        onClick = { onUnterschreiben("lauf") },
-                        enabled = aktiv && gesehen && b.pinsGerissen.isEmpty() && !b.inNachbesserung && b.zeitfensterOffen,
-                    ) {
+                // Rot gelaufen: erneut startbar (Ausfall eines Nachbarn statt Fehler im Skript), seit 2.0.52.
+                val erneut = b.inNachbesserung
+                val kannLauf = aktiv && gesehen && b.pinsGerissen.isEmpty() && b.zeitfensterOffen
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                ) {
+                    // Mit Probe-Zusage ist „erst Probe, dann echt“ der Hauptweg; der Lauf ohne Probe steht daneben.
+                    val hauptModus = if (b.probeLauf) "probe-lauf" else "lauf"
+                    Button(onClick = { onUnterschreiben(hauptModus) }, enabled = kannLauf) {
                         if (beschaeftigt) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-                        else Text(if (gesehen) "Als root ausführen" else "Erst das Skript ansehen", maxLines = 1)
+                        else Text(
+                            when {
+                                !gesehen -> "Erst das Skript ansehen"
+                                b.probeLauf && erneut -> "Erneut: Probe, dann echt"
+                                b.probeLauf -> "Probe, dann echt"
+                                erneut -> "Erneut ausführen"
+                                else -> "Als root ausführen"
+                            },
+                            maxLines = 1,
+                        )
+                    }
+                    if (b.probeLauf) {
+                        TextButton(onClick = { onUnterschreiben("lauf") }, enabled = kannLauf) { Text("ohne Probe", maxLines = 1) }
                     }
                     TextButton(onClick = onAblehnen) { Text("Ablehnen …", color = StatusDown, maxLines = 1) }
                 }
@@ -1028,6 +1068,9 @@ private fun befehlZustand(b: Befehl): Pair<String, Color> {
         b.laeuft -> "$wie läuft gerade${e.angenommen?.let { " seit ${FreigabenLogik.zeitText(it)}" } ?: ""}" to StatusWarn
         e.veraltet -> "Skript seit dem letzten Lauf geändert" to StatusWarn
         e.zustand == "ok" && e.modus == "probe" -> "Probelauf gelungen$um, echter Lauf steht aus" to StatusWarn
+        e.probeVorab && e.modus == "probe" && e.zustand == "fehler" ->
+            "Probe rot$um, Exit ${e.rc ?: "?"}: echter Lauf nicht gestartet, nichts geändert" to StatusDown
+        e.zustand == "ok" && e.probeVorab -> "Probe grün, dann gelaufen$um, Exit 0" to StatusUp
         e.zustand == "ok" -> "Gelaufen$um, Exit 0" to StatusUp
         e.zustand == "abgebrochen" -> "$wie abgebrochen$um" to StatusWarn
         e.zustand == "abgelehnt" -> "Vom Läufer abgewiesen$um" to StatusDown
